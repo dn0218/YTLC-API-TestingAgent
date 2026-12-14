@@ -1,0 +1,48 @@
+{
+  "_comment": "queryMsisdnList R2 业务矩阵重测参数模板 (single source of truth)。映射机制实证: channelId -> CONTACT_CHANNEL.contact_channel_code -> BFM_ORG.org_code(Root 第二层); dealerBranchCode -> BFM_ORG.ORG_CODE(叶节点网点组织)。服务读取侧 = CRM.ACC_NBR (三 schema 镜像划拨才可见)。",
+  "api": {
+    "method": "GET",
+    "path": "/queryMsisdnList",
+    "base_url": "http://10.26.128.7:9097/api/transferRest"
+  },
+  "env_facts": {
+    "channel_org_map": { "4": 41668, "24": 41670, "2": null },
+    "channel_map_note": "ch2=MBSC 本环境无 org_code 对应组织; 业务环境 ch2=Enterprise-OPS(org 113359) 需现场复测",
+    "dealer_branch": "A77820002MN",
+    "dealer_org": 63656,
+    "acc_nbr_schemas": ["CC", "CC2", "CRM"],
+    "service_reads": "CRM.ACC_NBR (V$SQL PARSING_SCHEMA=CRM, 裸表解析)",
+    "sql_attribution": {
+      "POOL_ONLY": "16gtg8h6s5wm1",
+      "UNION_ORG_POOL": "1m0f0qtpsz7xm (ORG=:1 prio1 + 池 prio2, ORDER BY priority,randomValue)",
+      "ORG_ONLY": "ckw084pz96t5m (dealer + commonPoolFlag=N)"
+    },
+    "config": { "table": "cc2.config_item_param", "param": "QUERY_BY_CHANNEL_ID", "sp_id": 101 }
+  },
+  "scenarios": {
+    "SCN-A1": { "desc": "配置=Y 仅Channel: 预期[渠道org]+池 (实测渠道分支缺失 -> 缺陷)", "config_value": "Y",
+      "params": { "channelId": "4", "dealerBranchCode": null, "noOfMsisdn": 5, "commonPoolFlag": "Y" },
+      "alloc": { "org_id": 41668, "count": 3 } },
+    "SCN-A2": { "desc": "配置=Y Channel+Dealer: 预期[渠道org]+[网点org]+池 (实测 dealer 优先+池补足)", "config_value": "Y",
+      "params": { "channelId": "4", "dealerBranchCode": "A77820002MN", "noOfMsisdn": 5, "commonPoolFlag": "Y" },
+      "alloc": { "org_id": 63656, "count": 3 } },
+    "SCN-A3": { "desc": "配置=Y 不传Channel: 预期仅[网点org] (实测 1001 channelId 必传 -> BLOCKED)", "config_value": "Y",
+      "params": { "channelId": null, "dealerBranchCode": "A77820002MN", "noOfMsisdn": 3, "commonPoolFlag": "Y" } },
+    "SCN-B1": { "desc": "配置=N 仅Channel: 预期仅池 (实测纯池, 与Y行为全同 -> 配置未消费疑点)", "config_value": "N",
+      "params": { "channelId": "4", "dealerBranchCode": null, "noOfMsisdn": 5, "commonPoolFlag": "Y" },
+      "alloc": { "org_id": 41668, "count": 3 } },
+    "SCN-B2": { "desc": "配置=N Channel+Dealer: 预期[网点org]+池 (实测与Y全同)", "config_value": "N",
+      "params": { "channelId": "4", "dealerBranchCode": "A77820002MN", "noOfMsisdn": 5, "commonPoolFlag": "Y" },
+      "alloc": { "org_id": 63656, "count": 3 } },
+    "SCN-B3": { "desc": "配置=N 不传Channel: 预期仅[网点org] (实测 1001 -> BLOCKED)", "config_value": "N",
+      "params": { "channelId": null, "dealerBranchCode": "A77820002MN", "noOfMsisdn": 3, "commonPoolFlag": "Y" } },
+    "SCN-X1": { "desc": "抓虫-顺序/补足: n=100 org库存3 -> 前3组织段+后97池段", "config_value": "Y",
+      "params": { "channelId": "4", "dealerBranchCode": "A77820002MN", "noOfMsisdn": 100, "commonPoolFlag": "Y" },
+      "alloc": { "org_id": 63656, "count": 3 } },
+    "SCN-X2": { "desc": "抓虫-ch2业务重现: channelId=2 n=3 -> 本环境无MBSC组织应纯池", "config_value": "Y",
+      "params": { "channelId": "2", "dealerBranchCode": null, "noOfMsisdn": 3, "commonPoolFlag": "Y" } },
+    "SCN-X3": { "desc": "抓虫-poolFlag=N: ORG_ONLY 单查, 不足不补池 (0=不足即空/3=部分返回)", "config_value": "Y",
+      "params": { "channelId": "4", "dealerBranchCode": "A77820002MN", "noOfMsisdn": 5, "commonPoolFlag": "N" },
+      "alloc": { "org_id": 63656, "count": 3 } }
+  }
+}

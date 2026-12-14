@@ -1,0 +1,35 @@
+{
+    "db": {
+        "host": "10.26.128.2",
+        "port": 11521,
+        "service_name": "cc",
+        "user": "cc",
+        "password": "enc:v1:<REPLACE_WITH_YOUR_ENCRYPTED_PASSWORD>"
+    },
+    "ssh": {
+        "host": "10.26.128.2",
+        "username": "ocs",
+        "password": "enc:v1:<REPLACE_WITH_YOUR_ENCRYPTED_PASSWORD>"
+    },
+    "api": {
+        "base_url": "http://10.26.128.2:7000"
+    },
+    "redis": {
+        "nodes": [
+            ["10.26.128.47", 28001],
+            ["10.26.128.47", 28002],
+            ["10.26.128.48", 28001],
+            ["10.26.128.48", 28002],
+            ["10.26.128.49", 28001],
+            ["10.26.128.49", 28002]
+        ],
+        "password": "enc:v1:<REPLACE_WITH_YOUR_ENCRYPTED_PASSWORD>"
+    },
+    "crm_db": {
+        "host": "10.26.128.2",
+        "port": 11521,
+        "service_name": "cc",
+        "user": "cc",
+        "password": "enc:v1:<REPLACE_WITH_YOUR_ENCRYPTED_PASSWORD>"
+    }
+}

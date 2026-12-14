@@ -1,0 +1,474 @@
+
+===== newConnection | POST /newConnection | newConnection =====
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    custCode : string req=True enum=None ex=None | 
+    eligibleCheck : string req=False enum=None ex=None | Y: Check eligibility
+If eligibleCheck is not 'Y', system wil
+    billingAcctInfo : object req=True enum=None ex=None | 
+      accountNumber : string req=False enum=None ex=None | 
+      newBillingAcctInfo : object req=False enum=None ex=None | 
+        accountName : string req=False enum=None ex=None | 
+        paymentPolicy : string req=False enum=None ex=None | billing frequency, value could be 1,2,3. Only used when syst
+        billingAddressInfo : object req=True enum=None ex=None | 
+        billingAcctAttrDtoList : array req=False enum=None ex=None | used for setting 'IsTaxExemption' for corporate.
+      autoBillingInfo : object req=False enum=None ex=None | 
+        enableFlag : string req=True enum=None ex=None | Y: enable auto billing
+Not support to disable auto billing f
+      paymentMethodDtoList : array req=False enum=None ex=None | 
+          paymentMethod : string req=True enum=None ex=None | 04:CreditCard 
+05:Debit Card
+06:eWallet
+21:Online Banking
+          paymentPartner : string req=False enum=None ex=None | 
+          isPreferredMethod : string req=False enum=None ex=None | Whether set current paymentmethod as preferred payment metho
+          bankInfo : object req=False enum=None ex=None | 
+          eWalletInfo : object req=False enum=None ex=None | 
+          cardInfo : object req=False enum=None ex=None | 
+    newConnectionDtoList : array req=True enum=None ex=None | 
+        msisdn : string req=False enum=None ex=None | If not pass, system will assign dummy msisdn
+        simICCID : string req=False enum=None ex=None | If not pass, system will assign dummy sim or eSim based on s
+        simType : string req=False enum=None ex=None | PHYSICAL or ESIM.When simICCID is null, need pass it to assi
+        simDescription : string req=False enum=None ex=None | sim description provided during connection
+        agreementPlanCode : string req=True enum=None ex=None | 
+        preferredLanguage : string req=False enum=None ex=None | MS: Malay, EN: English, ZH: Chinese.Default 'EN'
+        subsAccountType : string req=False enum=None ex=None | 1: Family Account2: SME Account3: Individual Account
+        activateImmediately : string req=True enum=None ex=None | connection in registration mode or active mode
+        offerOrderDtoList : array req=False enum=None ex=None | 
+        installationAddressInfo :  req=False enum=None ex=None | 
+        subsType : string req=False enum=None ex=None | Master or Child
+        password : string req=False enum=None ex=None | password for subscriber, used for login MyYes
+        hierarchyType : string req=False enum=None ex=None | Hierarchy type:Super Master, Normal
+        simExtensionDtoList :  req=False enum=None ex=None | 
+        goodsDetailDtoList :  req=False enum=None ex=None | 
+        preloadAmount : string req=False enum=None ex=None | Preload during new conneciton
+        ipAddress : string req=False enum=None ex=None | 
+        autoReloadDetailDtoList : array req=False enum=None ex=None | 
+        orderComments : string req=False enum=None ex=None | 
+        orderReasonCode : string req=False enum=None ex=None | 
+        externalOrderNo : string req=False enum=None ex=None | 
+        principalMsisdn : string req=False enum=None ex=None | 
+    paymentTxnDtoList : array req=False enum=None ex=None | 
+        amount : string req=True enum=None ex=None | 
+        paymentMethod : string req=True enum=None ex=None | 04:CreditCard
+05:Debit Card
+06:eWallet
+21:Online Banking
+        paymentProvider : string req=False enum=None ex=None | eWallet provider
+        bankCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthDate : string req=False enum=None ex=None | Bank Payment
+        bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+        transactionId : string req=False enum=None ex=None | 
+        manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+        nameOnCard : string req=False enum=None ex=None | 
+        cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+        cardType : string req=False enum=None ex=None | 
+        cardIssuingCountry : string req=False enum=None ex=None | 
+        expiryDateMonth : string req=False enum=None ex=None | MM format
+        expiryDateYear : string req=False enum=None ex=None | YYYY format
+        token : string req=False enum=None ex=None | 
+        transactionDesc : string req=False enum=None ex=None | 
+        sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+        paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+
+===== subsPlanConversion | POST /subsPlanConversion | subsPlanConversion =====
+  PARAM[header] Authorization req=False enum=None example='{{token}}'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    msisdn : string req=True enum=None ex=None | 
+    targetSubsPlanCode : string req=True enum=None ex=None | 
+    targetAgreementPlanCode : string req=True enum=None ex=None | 
+    newICCID : string req=False enum=None ex=None | Used when sim card has to been changed during plan conversio
+    accountNumber : string req=False enum=None ex=None | Postpaid->Prepaid: system create new billing account; Prepai
+    goodsDetailDtoList : array req=False enum=None ex=None | 
+        goodsPartNo : string req=True enum=None ex=None | Goods part number
+        goodsSN : string req=False enum=None ex=None | Goods serial number
+
+//attr EXP_GOODS_SERIAL_NUMBER
+        imei : array req=False enum=None ex=None | Device IMEI. Supports array.
+Examples: [‘11111111’,’22222222
+    paymentTxnDtoList : array req=False enum=None ex=None | 
+        amount : string req=True enum=None ex=None | 
+        paymentMethod : string req=True enum=None ex=None | 04:CreditCard
+05:Debit Card
+06:eWallet
+21:Online Banking
+        paymentProvider : string req=False enum=None ex=None | eWallet provider
+        bankCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthDate : string req=False enum=None ex=None | Bank Payment
+        bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+        transactionId : string req=False enum=None ex=None | 
+        manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+        nameOnCard : string req=False enum=None ex=None | 
+        cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+        cardType : string req=False enum=None ex=None | 
+        cardIssuingCountry : string req=False enum=None ex=None | 
+        expiryDateMonth : string req=False enum=None ex=None | MM format
+        expiryDateYear : string req=False enum=None ex=None | YYYY format
+        token : string req=False enum=None ex=None | 
+        transactionDesc : string req=False enum=None ex=None | 
+        sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+        paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+    orderComments : string req=False enum=None ex=None | 
+    orderReasonCode : string req=False enum=None ex=None | 
+    eligibleCheck : string req=False enum=None ex=None | Y: Check eligibility
+If eligibleCheck is not 'Y', system wil
+    externalOrderNo : string req=False enum=None ex=None | 
+    activateImmediately : string req=False enum=None ex=None | 
+    priceInfo : object req=False enum=None ex=None | 
+      withBalance : object req=False enum=None ex=None | price when deduct from balance or credit
+        totalPriceInclTax : string req=True enum=None ex=None | 
+        totalPriceExclTax : string req=True enum=None ex=None | 
+        totalTaxAmount : string req=True enum=None ex=None | 
+        priceDetailDtoList : array req=True enum=None ex=None | 
+      withoutBalance : object req=False enum=None ex=None | price when deduct from other method
+        totalPriceInclTax : string req=True enum=None ex=None | 
+        totalPriceExclTax : string req=True enum=None ex=None | 
+        totalTaxAmount : string req=True enum=None ex=None | 
+        priceDetailDtoList : array req=True enum=None ex=None | 
+
+===== changeSimCard | POST /changeSimCard | changeSimCard =====
+  PARAM[header] Authorization req=False enum=None example='{{token}}'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    msisdn : string req=True enum=None ex=None | 
+    simType : string req=True enum=None ex=None | PHYSICAL or ESIM
+    newICCID : string req=False enum=None ex=None | 
+    oldICCID : string req=True enum=None ex=None | 
+    orderReasonCode : string req=False enum=None ex=None | Sim swap will be free from below reason
+SIM_FAULTY: SIM faul
+    orderComments : string req=False enum=None ex=None | 
+    activateImmediately : string req=True enum=None ex=None | Y:Activate the order directly. N: activate later, usually wa
+    paymentTxnDtoList : array req=False enum=None ex=None | 
+        amount : string req=True enum=None ex=None | 
+        paymentMethod : string req=True enum=None ex=None | 04:CreditCard
+05:Debit Card
+06:eWallet
+21:Online Banking
+        paymentProvider : string req=False enum=None ex=None | eWallet provider
+        bankCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthDate : string req=False enum=None ex=None | Bank Payment
+        bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+        transactionId : string req=False enum=None ex=None | 
+        manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+        nameOnCard : string req=False enum=None ex=None | 
+        cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+        cardType : string req=False enum=None ex=None | 
+        cardIssuingCountry : string req=False enum=None ex=None | 
+        expiryDateMonth : string req=False enum=None ex=None | MM format
+        expiryDateYear : string req=False enum=None ex=None | YYYY format
+        token : string req=False enum=None ex=None | 
+        transactionDesc : string req=False enum=None ex=None | 
+        sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+        paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+    eligibleCheck : string req=False enum=None ex=None | Y: Check eligibility
+If eligibleCheck is not 'Y', system wil
+    externalOrderNo : string req=False enum=None ex=None | 
+    priceInfo : object req=False enum=None ex=None | 
+      withBalance : object req=False enum=None ex=None | price when deduct from balance or credit
+        totalPriceInclTax : string req=True enum=None ex=None | 
+        totalPriceExclTax : string req=True enum=None ex=None | 
+        totalTaxAmount : string req=True enum=None ex=None | 
+        priceDetailDtoList : array req=True enum=None ex=None | 
+      withoutBalance : object req=False enum=None ex=None | price when deduct from other method
+        totalPriceInclTax : string req=True enum=None ex=None | 
+        totalPriceExclTax : string req=True enum=None ex=None | 
+        totalTaxAmount : string req=True enum=None ex=None | 
+        priceDetailDtoList : array req=True enum=None ex=None | 
+
+===== changeMsisdn | POST /changeMsisdn | changeMsisdn =====
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    operationType : string req=True enum=None ex=None | 1:Change MSISDN with new MSISDN 2: Swap MSISDN with new MSIS
+    msisdnInfoDtoList : array req=True enum=None ex=None | 
+        msisdn : string req=True enum=None ex=None | 
+        newMsisdn : string req=True enum=None ex=None | 
+    orderReasonCode : string req=False enum=None ex=None | 
+    orderComments : string req=False enum=None ex=None | 
+    portId : string req=False enum=None ex=None | Use for MNP Port in
+    paymentTxnDtoList : array req=False enum=None ex=None | 
+        amount : string req=True enum=None ex=None | 
+        paymentMethod : string req=True enum=None ex=None | 04:CreditCard
+05:Debit Card
+06:eWallet
+21:Online Banking
+        paymentProvider : string req=False enum=None ex=None | eWallet provider
+        bankCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthDate : string req=False enum=None ex=None | Bank Payment
+        bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+        transactionId : string req=False enum=None ex=None | 
+        manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+        nameOnCard : string req=False enum=None ex=None | 
+        cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+        cardType : string req=False enum=None ex=None | 
+        cardIssuingCountry : string req=False enum=None ex=None | 
+        expiryDateMonth : string req=False enum=None ex=None | MM format
+        expiryDateYear : string req=False enum=None ex=None | YYYY format
+        token : string req=False enum=None ex=None | 
+        transactionDesc : string req=False enum=None ex=None | 
+        sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+        paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+    eligibleCheck : string req=False enum=None ex=None | 
+    externalOrderNo : string req=False enum=None ex=None | 
+    donorOperator : string req=False enum=None ex=None | 
+    activateImmediately : string req=False enum=None ex=None | 
+    portInReferenceId : string req=False enum=None ex=None | 
+
+===== termination | POST /termination | termination =====
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    msisdn : string req=True enum=None ex=None | 
+    terminationType : string req=True enum=None ex=None | 1. Primary SIM Termination,2: Secondary SIM Termination, 3:F
+    subSimICCID : string req=False enum=None ex=None | When terminationType 2, if subSimICCID is passed, only termi
+    orderReasonCode : string req=False enum=None ex=None | 
+    orderComments : string req=False enum=None ex=None | 
+    refundBankInfo :  req=False enum=None ex=None | 
+      holderName : string req=False enum=None ex=None | 
+      bankName : string req=False enum=None ex=None | 
+      bankCardNo : string req=False enum=None ex=None | 
+      securityType : string req=False enum=None ex=None | 
+      securityId : string req=False enum=None ex=None | 
+    paymentAmount : string req=False enum=None ex=None | 
+    paymentTxnDtoList : array req=False enum=None ex=None | 
+        amount : string req=True enum=None ex=None | 
+        paymentMethod : string req=True enum=None ex=None | 04:CreditCard
+05:Debit Card
+06:eWallet
+21:Online Banking
+        paymentProvider : string req=False enum=None ex=None | eWallet provider
+        bankCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthDate : string req=False enum=None ex=None | Bank Payment
+        bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+        transactionId : string req=False enum=None ex=None | 
+        manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+        nameOnCard : string req=False enum=None ex=None | 
+        cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+        cardType : string req=False enum=None ex=None | 
+        cardIssuingCountry : string req=False enum=None ex=None | 
+        expiryDateMonth : string req=False enum=None ex=None | MM format
+        expiryDateYear : string req=False enum=None ex=None | YYYY format
+        token : string req=False enum=None ex=None | 
+        transactionDesc : string req=False enum=None ex=None | 
+        sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+        paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+    eligibleCheck : string req=False enum=None ex=None | Y: Check eligibility
+If eligibleCheck is not 'Y', system wil
+    externalOrderNo : string req=False enum=None ex=None | 
+    generateHotbill : string req=False enum=None ex=None | Whether needs to generate hotbill during termination. [Not d
+
+===== recharge | POST /recharge | recharge Copy =====
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    msisdn : string req=True enum=None ex=None | 
+    rechargeType : string req=True enum=None ex=None | 1:reload, 2:reload card
+    rechargeAmount : string req=False enum=None ex=None | Mandatory when recharge type is 1
+    voucherPIN : string req=False enum=None ex=None | Mandatory when recharge type is 2
+    paymentTxnInfo : object req=False enum=None ex=None | 
+      amount : string req=True enum=None ex=None | 
+      paymentMethod : string req=True enum=None ex=None | CA:Cash,CC: Credit/Debit Card:
+eWallet
+      paymentProvider : string req=False enum=None ex=None | eWallet provider
+      bankCode : string req=False enum=None ex=None | Bank Payment
+      bankAuthCode : string req=False enum=None ex=None | Bank Payment
+      bankAuthDate : string req=False enum=None ex=None | Bank Payment
+      bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+      transactionId : string req=False enum=None ex=None | 
+      manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+      nameOnCard : string req=False enum=None ex=None | 
+      cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+      cardType : string req=False enum=None ex=None | 
+      cardIssuingCountry : string req=False enum=None ex=None | 
+      expiryDateMonth : string req=False enum=None ex=None | MM format
+      expiryDateYear : string req=False enum=None ex=None | YYYY format
+      token : string req=False enum=None ex=None | 
+      transactionDesc : string req=False enum=None ex=None | 
+      sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+      paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+          key : string req=False enum=None ex=None | 
+          value : string req=False enum=None ex=None | 
+          descr : string req=False enum=None ex=None | 
+
+===== purchaseAddon | POST /purchaseAddon | purchaseAddon(订购资费) =====
+  PARAM[header] Accept-Language req=True enum=None example='zh-CN'
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    msisdn : string req=True enum=None ex=None | 
+    sourceSubsId : string req=False enum=None ex=None | If A purchases for B, source subsid should be ‘A'
+    offerOrderDtoList : array req=True enum=None ex=None | 
+        offerCode : string req=True enum=None ex=None | 
+        enableAutoRenew : string req=False enum=None ex=None | Y: Enable Autorenewal
+        offerAttrDtoList : array req=False enum=None ex=None | 
+    effectiveDate : string req=False enum=None ex=None | for pre-booking roaming add-on, format:dd-mm-yyyy HH24:MI:SS
+    paymentTxnDtoList : array req=False enum=None ex=None | 
+        amount : string req=True enum=None ex=None | 
+        paymentMethod : string req=True enum=None ex=None | 04:CreditCard
+05:Debit Card
+06:eWallet
+21:Online Banking
+        paymentProvider : string req=False enum=None ex=None | eWallet provider
+        bankCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthDate : string req=False enum=None ex=None | Bank Payment
+        bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+        transactionId : string req=False enum=None ex=None | 
+        manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+        nameOnCard : string req=False enum=None ex=None | 
+        cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+        cardType : string req=False enum=None ex=None | 
+        cardIssuingCountry : string req=False enum=None ex=None | 
+        expiryDateMonth : string req=False enum=None ex=None | MM format
+        expiryDateYear : string req=False enum=None ex=None | YYYY format
+        token : string req=False enum=None ex=None | 
+        transactionDesc : string req=False enum=None ex=None | 
+        sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+        paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+    orderComments : string req=False enum=None ex=None | Purchase Description
+    orderReasonCode : string req=False enum=None ex=None | 
+    eligibleCheck : string req=False enum=None ex=None | 
+Y: Check eligibility
+If eligibleCheck is not 'Y', system wi
+    externalOrderNo : string req=False enum=None ex=None | 
+    priceInfo : object req=False enum=None ex=None | 
+      withBalance : object req=False enum=None ex=None | price when deduct from balance or credit
+        totalPriceInclTax : string req=True enum=None ex=None | 
+        totalPriceExclTax : string req=True enum=None ex=None | 
+        totalTaxAmount : string req=True enum=None ex=None | 
+        priceDetailDtoList : array req=True enum=None ex=None | 
+      withoutBalance : object req=False enum=None ex=None | price when deduct from other method
+        totalPriceInclTax : string req=True enum=None ex=None | 
+        totalPriceExclTax : string req=True enum=None ex=None | 
+        totalTaxAmount : string req=True enum=None ex=None | 
+        priceDetailDtoList : array req=True enum=None ex=None | 
+
+===== billPayment | POST /billPayment | billPayment =====
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'
+  BODY(application/json) required=None
+    requestId : string req=True enum=None ex=None | 
+    channelId : string req=True enum=None ex=None | 
+    dealerBranchCode : string req=False enum=None ex=None | 
+    msisdn : string req=False enum=None ex=None | 
+    accountNumber : string req=False enum=None ex=None | 
+    paymentAmount : string req=True enum=None ex=None | 
+    paymentTxnDtoList : array req=False enum=None ex=None | 
+        amount : string req=True enum=None ex=None | 
+        paymentMethod : string req=True enum=None ex=None | 04:CreditCard
+05:Debit Card
+06:eWallet
+21:Online Banking
+        paymentProvider : string req=False enum=None ex=None | eWallet provider
+        bankCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthCode : string req=False enum=None ex=None | Bank Payment
+        bankAuthDate : string req=False enum=None ex=None | Bank Payment
+        bankReceiptNumber : string req=False enum=None ex=None | Bank Payment
+        transactionId : string req=False enum=None ex=None | 
+        manualReceiptNumber : string req=False enum=None ex=None | POS receipt number
+        nameOnCard : string req=False enum=None ex=None | 
+        cardNumber : string req=False enum=None ex=None | Full numbers or last 4 digits
+        cardType : string req=False enum=None ex=None | 
+        cardIssuingCountry : string req=False enum=None ex=None | 
+        expiryDateMonth : string req=False enum=None ex=None | MM format
+        expiryDateYear : string req=False enum=None ex=None | YYYY format
+        token : string req=False enum=None ex=None | 
+        transactionDesc : string req=False enum=None ex=None | 
+        sourceSubsId : string req=False enum=None ex=None | Subs ID of source when purchase for others.
+        paymentAttrDtoList : array req=False enum=None ex=None | payment attributes
+    jomPayInfo : object req=False enum=None ex=None | 
+      payerbanknum : string req=True enum=None ex=None | Payer Bank number
+      payerbankname : string req=True enum=None ex=None | Payer Bank name
+      billerbanknum : string req=True enum=None ex=None | Biller Bank number
+      billerbankname : string req=True enum=None ex=None | Biller Bank name
+      accounttype : string req=True enum=None ex=None | The type of
+account the Payer
+selected to debit
+      billercode : string req=True enum=None ex=None | Biller Code
+      billercodename : string req=True enum=None ex=None | Description of the
+Biller Code, i.e.
+name of the Biller Code
+      nbpsref : string req=True enum=None ex=None | NBPS reference
+number
+This is the
+reference number
+that is d
+      channel : string req=True enum=None ex=None | Identifies the
+channel which the
+Payer is using for
+the tran
+      debittimestamp : string req=True enum=None ex=None | String
+representation of
+the UTC time of
+the debiting.
+Examp
+      repeatmsg : string req=False enum=None ex=None | If this request has been sent before.
+Valid values are 'Y'
+o
+      rrn : string req=True enum=None ex=None | Recipient
+Reference Number
+(RRN) entered by
+the Payer
+      rrn2 : string req=False enum=None ex=None | Additional
+reference
+information (RRN2)
+entered by the
+Payer
+      currencycode : string req=True enum=None ex=None | currency
+code of the
+payment.Currently, it is MYR
+      amount : number req=True enum=None ex=None | Payment amount in
+cents
+      extdata : string req=False enum=None ex=None | Reserved for future
+expansion
+
+===== querySubsPlanForConversion | GET /querySubsPlanForConversion | querySubsPlanForConversion =====
+  PARAM[query] requestId req=True enum=None example='{{currentTime}}'
+  PARAM[query] channelId req=True enum=None example='3'
+  PARAM[query] dealerBranchCode req=False enum=None example='Yes Telecom'
+  PARAM[query] msisdn req=True enum=None example='0900101434'
+  PARAM[query] paidFlag req=False enum=None example=''
+  PARAM[query] conversionType req=False enum=None example='3'
+  PARAM[query] categoryCode req=False enum=None example=''
+  PARAM[query] agreementGroupCode req=False enum=None example=''
+  PARAM[header] Authorization req=False enum=None example='{{token}}'
+  BODY(application/json) required=None
+
+===== queryAvailableAddon | GET /queryAvailableAddon | queryAvailableAddon =====
+  PARAM[query] requestId req=True enum=None example='queryAvailableAddon5'
+  PARAM[query] channelId req=True enum=None example='1'
+  PARAM[query] dealerBranchCode req=False enum=None example=''
+  PARAM[query] msisdn req=True enum=None example='60900101316'
+  PARAM[query] addonType req=False enum=None example=''
+  PARAM[query] offerType req=False enum=None example=''
+  PARAM[query] categoryCode req=False enum=None example=''
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'
+
+===== queryEstimateETC | GET /queryEstimateETC | queryEstimateETC =====
+  PARAM[query] requestId req=True enum=None example=''
+  PARAM[query] channelId req=True enum=None example=''
+  PARAM[query] dealerBranchCode req=False enum=None example=''
+  PARAM[query] collectionDate req=True enum=None example=''
+  PARAM[query] msisdn req=True enum=None example=''
+  PARAM[query] targetAgreementPlanCode req=False enum=None example=''
+  PARAM[header] Authorization req=False enum=None example='<revoked-openapi-example-token>'

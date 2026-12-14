@@ -1,0 +1,72 @@
+# ===== Phase 2 — secrets & quarantine =========================================
+.secrets_quarantine/
+.env
+env.local
+*.env
+!env.example
+
+# ===== real connection configs (enc:v1 ciphertexts; key ships in kit) ========
+# ciphertext+decryption-key in one repo == plaintext. Ship the .example
+# template only; real files stay local (init via _tools/encrypt_config_entry.py)
+config_ocs.json
+config_preprod.json
+!config_ocs.example.json
+
+# ===== push-hygiene: local audit/recon debris never leaves the machine ========
+_tools/mcp_calls_log.jsonl
+_tools/mcp_calls_summary.json
+_tools/mcp_ms_audit.jsonl
+_tools/*_result.json
+_tools/*_walkthrough.txt
+_tools/mcpo_server.log
+_tools/mcpo_restart.log
+_tools/mcpo_start_out.log
+_tools/*.out
+_tools/_report*.txt
+_tools/_openapi*.txt
+_tools/_ta_template_dump.txt
+_tools/_tcE_dump.txt
+_tools/scan*.py
+_tools/patch*.py
+_tools/scan2.py
+
+# ===== Phase 2 — archives (process debris; see _archive_phase1/MANIFEST.md) ===
+_archive_phase1/
+_tools/archive/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# ===== Phase 2 — MCP runtime logs (audit trail & stock ledger) ===============
+mcp_server/audit_logs/
+
+# ===== Phase 1 incident fossils (defensive; already moved) ====================
+_dec_*.txt
+_read_*.txt
+_brain_*.txt
+_brain_tc05.txt
+_idx_dump.txt
+_login_extract*.txt
+_diag_*.out
+_tc0*_*.txt
+_tc0*_*.log
+_tc0*_*.out
+_tmp_*.py
+db_discover*.txt
+db_final*.txt
+*.lock
+TRUNC(SYSDATE)
+probe.txt
+probe_*.out
+
+# ===== HAR / capture files (contain credentials) ==============================
+*.har
+10.26.128.13_*.txt
+
+# ===== large contract / evidence blobs (re-generatable or binary) =============
+Default module.openapi.json
+*.docx
+*.zip
+
+# ===== host chat/task logs (contain verbatim secret echoes) ===================
+.cptr/

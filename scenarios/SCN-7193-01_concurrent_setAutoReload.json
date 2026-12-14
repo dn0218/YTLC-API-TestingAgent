@@ -1,0 +1,98 @@
+{
+  "scenario_id": "SCN-7193-01",
+  "title": "1~2s 内多次调用 setAutoReload 修改自动充值属性（N->Y 切换并发）",
+  "source": "[任务单 7193] 自测报告 · 并发修改自动充值属性缺陷",
+  "defect_summary": "用户在 1~2 秒内多次调用修改自动充值属性接口，系统出现『漏补充属性』：部分 autoReloadDetailDtoList 明细未生效/丢失，最终状态与用户最后一次操作不一致。",
+  "target_api": "setAutoReload",
+  "verify_api": "queryAutoPaymentStatus (autoType=1，实测 autoType=RELOAD 报 1011)",
+  "verify_api_op": "queryAutoPaymentStatus",
+  "verify_params": {"autoType": "1"},
+  "envelope_note": "TRUNK 响应为 {res_code, result:{resultCode,...}} 信封，业务码取 body.result.resultCode",
+  "executor": "common.concurrent.run_barrier / run_burst",
+  "env": "YTLC-TRUNK http://10.26.128.14:9097/api/transferRest",
+  "msisdn_pool": ["011480007902", "011480004222"],
+  "msisdn_baseline": {
+    "011480007902": {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "10", "reloadDayofMonth": "28"}]},
+    "011480004222": {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "10", "reloadDayofMonth": "29"}]}
+  },
+  "precondition": "全关归一化用 N + autoReloadDetailDtoList:[]（实测等效整体关闭且 Success；裸 N 无明细会 9999 NPE）",
+  "error_catalog_trunk": {
+    "9999": "裸 N（无明细）触发服务端 NPE ReloadServiceImpl.validateRequestParameters:439",
+    "2034": "The subscriber has same subscription event order not completed（异步订单未完成，快速连发时撞上）",
+    "1012": "Auto-recharge is already in an enabled state（Y 请求撞上未落库的旧状态，R1 实测：N 后 3 个 Y 全被拒=用户意图丢失）",
+    "1013": "Auto-recharge is currently not enabled（关闭/查询时异步提交尚未落库）",
+    "1014": "The autoReloadType is different from the current type（当前类型不同，追加语义被拒）",
+    "1016": "Duplicate reloadDayofMonth settings found（type2 同日重复）",
+    "1001": "Insufficient parameters（N+明细 选择性关闭缺字段）"
+  },
+  "rounds": [
+    {
+      "round_id": "R1",
+      "name": "报告缺陷主路径：顺序快打 N->Y->Y->Y（1.5s 内连点）",
+      "design": "t0 全关(N+[])，+500ms Y type1(10)，+1000ms Y type1(20)，+1500ms Y type1(30)，模拟用户 1~2s 反悔连点",
+      "payloads": [
+        {"enableFlag": "N", "autoReloadDetailDtoList": []},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "10", "lowBalanceThreshold": "10"}]},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "20", "lowBalanceThreshold": "10"}]},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "30", "lowBalanceThreshold": "10"}]}
+      ],
+      "mode": "burst",
+      "interval_ms": 500,
+      "settle_ms": 4000,
+      "final_expect": {"enabled": "Y", "detail_type": "1", "detail_field": "reloadAmount", "detail_expect": "30"},
+      "defect_probe": "终态金额停在 10/20（旧请求覆盖新请求）或明细为空/缺失 -> 复现漏补充属性"
+    },
+    {
+      "round_id": "R2",
+      "name": "同方向并发齐发（Y,Y,Y barrier）",
+      "design": "3 线程同一毫秒齐发 Y type1，金额 10/20/30，考验服务端原子性",
+      "payloads": [
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "10", "lowBalanceThreshold": "10"}]},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "20", "lowBalanceThreshold": "10"}]},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "30", "lowBalanceThreshold": "10"}]}
+      ],
+      "mode": "barrier",
+      "settle_ms": 5000,
+      "final_expect": {"enabled": "Y", "detail_type": "1", "detail_field": "reloadAmount", "detail_expect": "ANY_OF_REQUESTS", "no_intermediate": true},
+      "defect_probe": "终态 enabled=N（更新丢失）或 Y 但明细空（中间态泄漏）-> 复现缺陷；2034 事件单冲突属服务端串行化防护，不算缺陷但记录"
+    },
+    {
+      "round_id": "R3",
+      "name": "混合方向并发（N 与 Y 同时到达）",
+      "design": "2 线程齐发：N+[]（全关）与 Y type1(10,thr10)，顺序不可预测",
+      "payloads": [
+        {"enableFlag": "N", "autoReloadDetailDtoList": []},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "10", "lowBalanceThreshold": "10"}]}
+      ],
+      "mode": "barrier",
+      "settle_ms": 5000,
+      "final_expect": {"enabled": "ANY_OF_REQUESTS", "no_intermediate": true},
+      "defect_probe": "终态 enabled=Y 且明细空/残缺 -> 中间态泄漏复现；enabled 必须与某个请求的 enableFlag 一致（串行化一致性）"
+    },
+    {
+      "round_id": "R4",
+      "name": "方向往返抖动 N->Y->N->Y（1.2s 内 4 连击）",
+      "design": "t0 N+[]，+400ms Y type2(day1)，+800ms N+[]，+1200ms Y type2(day15)，考验开关往返",
+      "payloads": [
+        {"enableFlag": "N", "autoReloadDetailDtoList": []},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "10", "reloadDayofMonth": "1"}]},
+        {"enableFlag": "N", "autoReloadDetailDtoList": []},
+        {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "10", "reloadDayofMonth": "15"}]}
+      ],
+      "mode": "burst",
+      "interval_ms": 400,
+      "settle_ms": 5000,
+      "final_expect": {"enabled": "Y", "detail_type": "2", "detail_field": "reloadDayofMonth", "detail_expect": "15"},
+      "defect_probe": "终态 enabled=N（最后一个 Y 丢失）或 day=1/day 缺失 -> 切换丢失复现"
+    }
+  ],
+  "cleanup": "跑完后恢复 msisdn_baseline（先 N+[] 全关，settle 3s，再 Y+基线明细；落库有异步延迟需轮询确认）",
+  "pass_criteria": "4 轮终态全部符合 final_expect（settle 后轮询 5 次 x1s 收敛）",
+  "fail_criteria": "任一轮终态为中间态/明细丢失/旧值覆盖 -> FAIL，截图 response 入 history.json（case_id=场景号.轮次号）",
+  "notes": [
+    "每个请求独立 requestId（幂等键），并发后按 requestId 溯源处理顺序",
+    "实测落库异步延迟 0.3~2s+（两次成功请求间隔 <1s 时后到者可能读到旧状态并报 1013/2034）",
+    "R2/R3 的预期语义（多请求串行化后终态一致性）已按 TRUNK 实测校准",
+    "type1/type2 混合追加被 1014 拒绝 -> 每轮内保持单一 type"
+  ]
+}

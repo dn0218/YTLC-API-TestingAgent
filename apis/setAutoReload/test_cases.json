@@ -1,0 +1,346 @@
+{
+  "api_name": "setAutoReload",
+  "updated": "2026-12-08",
+  "naming_rule": "{接口缩写}-{组号}{序号}，如 ARL-A01；组：A合法主路径/B必填缺失/C非法值/D边界值/E组合",
+  "env_note": "YTLC-TRUNK http://10.26.128.14:9097/api/transferRest；响应信封 {res_code, result:{resultCode}}；写操作落库异步 0.3~2s+；verify 路径用 biz. 前缀（信封适配）",
+  "cases": [
+    {
+      "case_id": "ARL-A01",
+      "title": "启用-低余额自动充值（type1 主路径）",
+      "category": "合法主路径",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": "1", "reloadAmount": "10", "lowBalanceThreshold": "10"}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verify": "queryAutoPaymentStatus autoType=1: biz.autoReloadInfo.autoReloadEnabled == Y 且明细含 type1（settle 2s+ 轮询）",
+      "verdict": "PASS",
+      "measured_trunk": "2026-12-08 code=0 Success，落库约 1s（7902 号段实测）"
+    },
+    {
+      "case_id": "ARL-A02",
+      "title": "启用-固定日期自动充值（type2）",
+      "category": "合法主路径",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": "2", "reloadAmount": "30", "reloadDayofMonth": "1"}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verify": "biz.autoReloadInfo 明细含 type2 且 day=1",
+      "verdict": "PASS",
+      "measured_trunk": "等价探针实测 type2 day=28/day=15 均成功（day 范围 1-28）"
+    },
+    {
+      "case_id": "ARL-A03",
+      "title": "启用-到期前自动充值（type3）",
+      "category": "合法主路径",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": "3", "reloadAmount": "30", "reloadDaysofExpire": "3"}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verify": "biz.autoReloadInfo 明细含 type3",
+      "verdict": null,
+      "measured_trunk": "未实测（type3 未探针，reloadDaysofExpire 合法范围未知）"
+    },
+    {
+      "case_id": "ARL-A04",
+      "title": "关闭-整体禁用（enableFlag=N 且不带明细）",
+      "category": "合法主路径",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "N"
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verify": "biz.autoReloadInfo.autoReloadEnabled == N",
+      "verdict": "FAIL",
+      "measured_trunk": "TRUNK 实测 resultCode=9999 NPE（ReloadServiceImpl.validateRequestParameters:439），状态不变。改用 A04b：N + autoReloadDetailDtoList:[] 空数组 = 等效整体关闭（实测 Success 且生效）"
+    },
+    {
+      "case_id": "ARL-A04b",
+      "title": "关闭-整体禁用（N + 空明细数组，TRUNK 实测等效全关）",
+      "category": "合法主路径",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "N",
+        "autoReloadDetailDtoList": []
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verify": "biz.autoReloadInfo.autoReloadEnabled == N 且明细为 null（settle 2s 轮询）",
+      "verdict": "PASS",
+      "measured_trunk": "7902/4222 双号实测 Success 且落库生效"
+    },
+    {
+      "case_id": "ARL-A05",
+      "title": "关闭-选择性关闭某 reload feature（N + 指定明细）",
+      "category": "合法主路径",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "N",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": "1"}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verify": "仅指定 feature 被关闭",
+      "verdict": "FAIL",
+      "measured_trunk": "实测三种拒绝：1001 Insufficient parameters（明细缺金额/日期字段）、1013 旧态未落库、1014 type 与当前不符。选择性关闭必须携带当前开通类型的【完整明细字段】且系统已落库为启用态——实用价值低，整体关闭（A04b）后重开是可靠替代"
+    },
+    {
+      "case_id": "ARL-B01",
+      "title": "必填缺失-缺 msisdn",
+      "category": "必填缺失",
+      "payload_template": {
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "10"}]
+      },
+      "mode": "raw",
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-B02",
+      "title": "必填缺失-缺 enableFlag",
+      "category": "必填缺失",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "10"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-B03",
+      "title": "必填缺失-缺 requestId（raw 模式绕过自动补全）",
+      "category": "必填缺失",
+      "payload_template": {
+        "channelId": "4",
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y"
+      },
+      "mode": "raw",
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-B04",
+      "title": "必填缺失-缺 channelId（raw 模式）",
+      "category": "必填缺失",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y"
+      },
+      "mode": "raw",
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-C01",
+      "title": "非法枚举-enableFlag='y' 小写",
+      "category": "非法值",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "10", "lowBalanceThreshold": "10"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "1001", "note": "实测确认大小写敏感"},
+      "verdict": "PASS",
+      "measured_trunk": "实测 code=1001 Insufficient parameters（明细字段完整仍被拒，可归因 'y' 不被识别）；状态保持 N 未被误改"
+    },
+    {
+      "case_id": "ARL-C02",
+      "title": "非法枚举-autoReloadType='4' 超出 {1,2,3}",
+      "category": "非法值",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "4", "reloadAmount": "10"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "1001"},
+      "verdict": "PASS",
+      "measured_trunk": "实测 code=1001（服务端校验顺序：参数完整性先于 type 枚举校验，故 type=4 也归入 1001 而非专门枚举错误码）"
+    },
+    {
+      "case_id": "ARL-C03",
+      "title": "非法金额-reloadAmount='-5' / 'abc' / '10.999' 逐个试",
+      "category": "非法值",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "-5", "lowBalanceThreshold": "10"}]
+      },
+      "variants": ["-5", "abc", "10.999"],
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-C04",
+      "title": "不存在用户-msisdn='999999999'",
+      "category": "非法值",
+      "payload_template": {
+        "msisdn": "999999999",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "10"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-D01",
+      "title": "边界-金额=下限（queryReloadList.minReloadAmount）",
+      "category": "边界值",
+      "query_first": "queryReloadList",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "{{minReloadAmount}}", "lowBalanceThreshold": "10"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-D02",
+      "title": "边界-金额=上限（queryReloadList.maxReloadAmount）",
+      "category": "边界值",
+      "query_first": "queryReloadList",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "{{maxReloadAmount}}", "lowBalanceThreshold": "10"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-D03",
+      "title": "边界-金额=上限+1（应拒绝）",
+      "category": "边界值",
+      "query_first": "queryReloadList",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "1", "reloadAmount": "{{maxReloadAmount_plus_1}}", "lowBalanceThreshold": "10"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-D04",
+      "title": "边界-reloadDayofMonth='0'（合法范围实测 1-28）",
+      "category": "边界值",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "30", "reloadDayofMonth": "0"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "1011", "note": "范围已实测确认：'The reload day of month should be 1-28'"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-D05",
+      "title": "边界-reloadDaysofExpire='99'（type3 范围仍未探明）",
+      "category": "边界值",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "3", "reloadAmount": "30", "reloadDaysofExpire": "99"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "unknown", "note": "type3 未实测，范围未知 -> 人工确认"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-D06",
+      "title": "边界-reloadDayofMonth='29'（超出实测上限 28，新增）",
+      "category": "边界值",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "10", "reloadDayofMonth": "29"}]
+      },
+      "expect": {"http_status": 200, "resultCode": "1011"},
+      "verdict": "PASS",
+      "measured_trunk": "4222 恢复基线时实测 code=1011 'The reload day of month should be 1-28'（原基线 day=29 为存量数据，API 层不可达）"
+    },
+    {
+      "case_id": "ARL-E01",
+      "title": "组合-不同 type 混用（type1+type2 同请求，预期拒绝）",
+      "category": "组合",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": "1", "reloadAmount": "10", "lowBalanceThreshold": "10"},
+          {"autoReloadType": "2", "reloadAmount": "30", "reloadDayofMonth": "1"}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "1015", "note": "系统只支持一种 reload type"},
+      "verdict": "PASS",
+      "measured_trunk": "实测 code=1015 'The current auto-recharge type autoReloadDetailDtoList only ...'（混用专属错误码是 1015；1014 是跨请求 type 切换冲突）"
+    },
+    {
+      "case_id": "ARL-E02",
+      "title": "组合-fix date 多条不同 day（官方支持，应通过）",
+      "category": "组合",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": "2", "reloadAmount": "30", "reloadDayofMonth": "1"},
+          {"autoReloadType": "2", "reloadAmount": "30", "reloadDayofMonth": "15"}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "0", "note": "type2 官方支持不同 day 多条；同 day 报 1016（实测）"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-E03",
+      "title": "组合-启用但空明细数组（预期拒绝）",
+      "category": "组合",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": []
+      },
+      "expect": {"http_status": 200, "resultCode": "1001", "note": "Mandatory when enabling；对照 N+[] 为合法全关"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-E04",
+      "title": "组合-明细字段全 null（预期拒绝）",
+      "category": "组合",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": null, "reloadAmount": null}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "!=0"},
+      "verdict": null
+    },
+    {
+      "case_id": "ARL-E05",
+      "title": "组合-type1 缺 lowBalanceThreshold（实测必填，1001）",
+      "category": "组合",
+      "payload_template": {
+        "msisdn": "{{test_msisdn}}",
+        "enableFlag": "Y",
+        "autoReloadDetailDtoList": [
+          {"autoReloadType": "1", "reloadAmount": "10"}
+        ]
+      },
+      "expect": {"http_status": 200, "resultCode": "1001"},
+      "verdict": "PASS",
+      "measured_trunk": "4222 实测 code=1001 Insufficient parameters —— type1 的 lowBalanceThreshold 为必填（OpenAPI 未标注，实测补齐）"
+    }
+  ]
+}

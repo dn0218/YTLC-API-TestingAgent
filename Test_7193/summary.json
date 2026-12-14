@@ -1,0 +1,56 @@
+{
+ "phaseA": [
+  {
+   "round": "R1",
+   "verdict": "FAIL(DEFECT)"
+  },
+  {
+   "round": "R2",
+   "verdict": "PASS"
+  },
+  {
+   "round": "R3",
+   "verdict": "PASS"
+  },
+  {
+   "round": "R4",
+   "verdict": "FAIL(DEFECT)"
+  }
+ ],
+ "phaseB": [
+  {
+   "interval_ms": 100,
+   "verdict": "DEFECT"
+  },
+  {
+   "interval_ms": 300,
+   "verdict": "DEFECT"
+  },
+  {
+   "interval_ms": 500,
+   "verdict": "DEFECT"
+  },
+  {
+   "interval_ms": 700,
+   "verdict": "DEFECT"
+  },
+  {
+   "interval_ms": 1000,
+   "verdict": "PASS"
+  },
+  {
+   "interval_ms": 1200,
+   "verdict": "PASS"
+  },
+  {
+   "interval_ms": 1500,
+   "verdict": "DEFECT"
+  },
+  {
+   "interval_ms": 2000,
+   "verdict": "DEFECT"
+  }
+ ],
+ "max_repro_interval_ms": 2000,
+ "min_pass_interval_ms": 1000
+}

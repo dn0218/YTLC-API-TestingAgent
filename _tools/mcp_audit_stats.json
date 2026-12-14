@@ -1,0 +1,23 @@
+{
+ "client_calls": 4082,
+ "total_s": 220.2,
+ "by_tool": {
+  "openapi_lookup": 1,
+  "db_schema_discover": 4,
+  "db_query": 3377,
+  "config_toggle_evict": 28,
+  "stock_mirror_ops": 419,
+  "bss_api_read": 96,
+  "crm_auth": 157
+ },
+ "avg_ms": {
+  "openapi_lookup": 202.3,
+  "db_schema_discover": 27.2,
+  "db_query": 28.9,
+  "config_toggle_evict": 84.2,
+  "stock_mirror_ops": 240.3,
+  "bss_api_read": 118.1,
+  "crm_auth": 50.2
+ },
+ "server_file_records": 4649
+}

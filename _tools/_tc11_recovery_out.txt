@@ -1,0 +1,6 @@
+[kit.api] GET http://10.26.128.7:9097/api/transferRest/queryOrderHis -> HTTP 200 (0.2s)
+[control queryOrderHis] resultCode = 0
+   order 1220955 None None
+[kit.api] GET http://10.26.128.7:9097/api/transferRest/querySubsInfo -> HTTP 200 (0.1s)
+[canary querySubsInfo] resultCode = 9999 plan = None status = None
+   detail: errorCode = [S-DAT-00020] errorDesc = [Query error...

@@ -1,0 +1,616 @@
+[
+ {
+  "ts": "2026-12-08T03:59:19+00:00",
+  "case_id": "SCN-7193-01.R1",
+  "request": {
+   "payload": {
+    "enableFlag": "N",
+    "autoReloadDetailDtoList": [],
+    "msisdn": "011480007902",
+    "requestId": "1796702357901001",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702357901001",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "requestId": "1796702357901001",
+     "resultCode": "0",
+     "resultMsg": "Success"
+    }
+   },
+   "elapsed_ms": 1817,
+   "error": null
+  },
+  "verdict": "PASS",
+  "notes": "终态金额停在 10/20（旧请求覆盖新请求）或明细为空/缺失 -> 复现漏补充属性",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T03:59:19+00:00",
+  "case_id": "SCN-7193-01.R1",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "1",
+      "reloadAmount": "10",
+      "lowBalanceThreshold": "10"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702358413002",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702358413002",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "1012",
+     "errorCode": "POST-API-CUSTOMERCARE-00056",
+     "requestId": "1796702358413002",
+     "resultMsg": "Auto-recharge is already in an enabled state.",
+     "errorMsg": "errorCode = [POST-API-CUSTOMERCARE-00056] errorDesc = [Auto-recharge is already in an enabled state.]\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:206)\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:84)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateEnableDetail(ReloadServiceImpl.java:473)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateRequestParameters(ReloadServiceImpl.java:428)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:94)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 1297,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态金额停在 10/20（旧请求覆盖新请求）或明细为空/缺失 -> 复现漏补充属性",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T03:59:19+00:00",
+  "case_id": "SCN-7193-01.R1",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "1",
+      "reloadAmount": "20",
+      "lowBalanceThreshold": "10"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702358418003",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702358418003",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "1012",
+     "errorCode": "POST-API-CUSTOMERCARE-00056",
+     "requestId": "1796702358418003",
+     "resultMsg": "Auto-recharge is already in an enabled state.",
+     "errorMsg": "errorCode = [POST-API-CUSTOMERCARE-00056] errorDesc = [Auto-recharge is already in an enabled state.]\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:206)\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:84)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateEnableDetail(ReloadServiceImpl.java:473)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateRequestParameters(ReloadServiceImpl.java:428)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:94)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 1311,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态金额停在 10/20（旧请求覆盖新请求）或明细为空/缺失 -> 复现漏补充属性",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T03:59:19+00:00",
+  "case_id": "SCN-7193-01.R1",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "1",
+      "reloadAmount": "30",
+      "lowBalanceThreshold": "10"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702358435004",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702358435004",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "1012",
+     "errorCode": "POST-API-CUSTOMERCARE-00056",
+     "requestId": "1796702358435004",
+     "resultMsg": "Auto-recharge is already in an enabled state.",
+     "errorMsg": "errorCode = [POST-API-CUSTOMERCARE-00056] errorDesc = [Auto-recharge is already in an enabled state.]\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:206)\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:84)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateEnableDetail(ReloadServiceImpl.java:473)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateRequestParameters(ReloadServiceImpl.java:428)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:94)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 1277,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态金额停在 10/20（旧请求覆盖新请求）或明细为空/缺失 -> 复现漏补充属性",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T03:59:29+00:00",
+  "case_id": "SCN-7193-01.R1.final",
+  "request": {
+   "msisdn": "011480007902"
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "final_state": {
+     "autoReloadDetailDtoList": null,
+     "autoReloadEnabled": "N"
+    }
+   },
+   "elapsed_ms": null,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "enabled=N detail type=1 缺失（漏补充属性?）: {\"autoReloadDetailDtoList\": null, \"autoReloadEnabled\": \"N\"}",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:00:29+00:00",
+  "case_id": "SCN-7193-01.R2",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "1",
+      "reloadAmount": "20",
+      "lowBalanceThreshold": "10"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702427389003",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702427389003",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "requestId": "1796702427389003",
+     "resultCode": "0",
+     "resultMsg": "Success"
+    }
+   },
+   "elapsed_ms": 1117,
+   "error": null
+  },
+  "verdict": "PASS",
+  "notes": "终态 enabled=N（更新丢失）或 Y 但明细空（中间态泄漏）-> 复现缺陷；2034 事件单冲突属服务端串行化防护，不算缺陷但记录",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:00:29+00:00",
+  "case_id": "SCN-7193-01.R2",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "1",
+      "reloadAmount": "30",
+      "lowBalanceThreshold": "10"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702427389001",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702427389001",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "2034",
+     "errorCode": "CC-S-SALES-00152",
+     "requestId": "1796702427389001",
+     "resultMsg": "The subscriber has same subscription event order not completed.",
+     "errorMsg": "errorCode = [CC-S-SALES-00152] errorDesc = [The subscriber has been terminated or has same subscription event order not completed, service number 011480007902.]\n\tat com.ztesoft.zsmart.bss.cc.coreapi.helper.OrderHelper.executeFlow(OrderHelper.java:543)\n\tat com.ztesoft.zsmart.bss.cc.coreapi.helper.OrderHelper.dispatchOrder(OrderHelper.java:340)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.dispatchOrder(ReloadServiceImpl.java:282)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.handleEnableAutoReload(ReloadServiceImpl.java:166)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:98)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 1426,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态 enabled=N（更新丢失）或 Y 但明细空（中间态泄漏）-> 复现缺陷；2034 事件单冲突属服务端串行化防护，不算缺陷但记录",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:00:29+00:00",
+  "case_id": "SCN-7193-01.R2",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "1",
+      "reloadAmount": "10",
+      "lowBalanceThreshold": "10"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702427389002",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702427389002",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "2034",
+     "errorCode": "CC-S-SALES-00152",
+     "requestId": "1796702427389002",
+     "resultMsg": "The subscriber has same subscription event order not completed.",
+     "errorMsg": "errorCode = [CC-S-SALES-00152] errorDesc = [The subscriber has been terminated or has same subscription event order not completed, service number 011480007902.]\n\tat com.ztesoft.zsmart.bss.cc.coreapi.helper.OrderHelper.executeFlow(OrderHelper.java:543)\n\tat com.ztesoft.zsmart.bss.cc.coreapi.helper.OrderHelper.dispatchOrder(OrderHelper.java:340)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.dispatchOrder(ReloadServiceImpl.java:282)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.handleEnableAutoReload(ReloadServiceImpl.java:166)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:98)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 1757,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态 enabled=N（更新丢失）或 Y 但明细空（中间态泄漏）-> 复现缺陷；2034 事件单冲突属服务端串行化防护，不算缺陷但记录",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:00:34+00:00",
+  "case_id": "SCN-7193-01.R2.final",
+  "request": {
+   "msisdn": "011480007902"
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "final_state": {
+     "autoReloadDetailDtoList": [
+      {
+       "autoReloadType": "1",
+       "lowBalanceThreshold": "10",
+       "reloadAmount": "20",
+       "reloadDayofMonth": null,
+       "reloadDaysofExpire": null
+      }
+     ],
+     "autoReloadEnabled": "Y"
+    }
+   },
+   "elapsed_ms": null,
+   "error": null
+  },
+  "verdict": "PASS",
+  "notes": "enabled=Y detail_ok",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:00:35+00:00",
+  "case_id": "SCN-7193-01.R3",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "1",
+      "reloadAmount": "10",
+      "lowBalanceThreshold": "10"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702434347008",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702434347008",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "1012",
+     "errorCode": "POST-API-CUSTOMERCARE-00056",
+     "requestId": "1796702434347008",
+     "resultMsg": "Auto-recharge is already in an enabled state.",
+     "errorMsg": "errorCode = [POST-API-CUSTOMERCARE-00056] errorDesc = [Auto-recharge is already in an enabled state.]\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:206)\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:84)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateEnableDetail(ReloadServiceImpl.java:473)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateRequestParameters(ReloadServiceImpl.java:428)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:94)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 116,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态 enabled=Y 且明细空/残缺 -> 中间态泄漏复现；enabled 必须与某个请求的 enableFlag 一致（串行化一致性）",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:00:35+00:00",
+  "case_id": "SCN-7193-01.R3",
+  "request": {
+   "payload": {
+    "enableFlag": "N",
+    "autoReloadDetailDtoList": [],
+    "msisdn": "011480007902",
+    "requestId": "1796702434347009",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702434347009",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "requestId": "1796702434347009",
+     "resultCode": "0",
+     "resultMsg": "Success"
+    }
+   },
+   "elapsed_ms": 826,
+   "error": null
+  },
+  "verdict": "PASS",
+  "notes": "终态 enabled=Y 且明细空/残缺 -> 中间态泄漏复现；enabled 必须与某个请求的 enableFlag 一致（串行化一致性）",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:00:40+00:00",
+  "case_id": "SCN-7193-01.R3.final",
+  "request": {
+   "msisdn": "011480007902"
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "final_state": {
+     "autoReloadDetailDtoList": null,
+     "autoReloadEnabled": "N"
+    }
+   },
+   "elapsed_ms": null,
+   "error": null
+  },
+  "verdict": "PASS",
+  "notes": "enabled=N detail_ok",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:01:24+00:00",
+  "case_id": "SCN-7193-01.R4",
+  "request": {
+   "payload": {
+    "enableFlag": "N",
+    "autoReloadDetailDtoList": [],
+    "msisdn": "011480007902",
+    "requestId": "1796702483003001",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702483003001",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "1013",
+     "errorCode": "POST-API-CUSTOMERCARE-00057",
+     "requestId": "1796702483003001",
+     "resultMsg": "Auto-recharge is currently not enabled.",
+     "errorMsg": "errorCode = [POST-API-CUSTOMERCARE-00057] errorDesc = [Auto-recharge is currently not enabled.]\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:206)\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:84)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateRequestParameters(ReloadServiceImpl.java:437)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:94)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 164,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态 enabled=N（最后一个 Y 丢失）或 day=1/day 缺失 -> 切换丢失复现",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:01:24+00:00",
+  "case_id": "SCN-7193-01.R4",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "2",
+      "reloadAmount": "10",
+      "reloadDayofMonth": "1"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702483405002",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702483405002",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "requestId": "1796702483405002",
+     "resultCode": "0",
+     "resultMsg": "Success"
+    }
+   },
+   "elapsed_ms": 864,
+   "error": null
+  },
+  "verdict": "PASS",
+  "notes": "终态 enabled=N（最后一个 Y 丢失）或 day=1/day 缺失 -> 切换丢失复现",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:01:24+00:00",
+  "case_id": "SCN-7193-01.R4",
+  "request": {
+   "payload": {
+    "enableFlag": "N",
+    "autoReloadDetailDtoList": [],
+    "msisdn": "011480007902",
+    "requestId": "1796702483406003",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702483406003",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "1013",
+     "errorCode": "POST-API-CUSTOMERCARE-00057",
+     "requestId": "1796702483406003",
+     "resultMsg": "Auto-recharge is currently not enabled.",
+     "errorMsg": "errorCode = [POST-API-CUSTOMERCARE-00057] errorDesc = [Auto-recharge is currently not enabled.]\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:206)\n\tat com.ztesoft.zsmart.core.exception.ExceptionHandler.publish(ExceptionHandler.java:84)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.validateRequestParameters(ReloadServiceImpl.java:437)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:94)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 156,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态 enabled=N（最后一个 Y 丢失）或 day=1/day 缺失 -> 切换丢失复现",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:01:24+00:00",
+  "case_id": "SCN-7193-01.R4",
+  "request": {
+   "payload": {
+    "enableFlag": "Y",
+    "autoReloadDetailDtoList": [
+     {
+      "autoReloadType": "2",
+      "reloadAmount": "10",
+      "reloadDayofMonth": "15"
+     }
+    ],
+    "msisdn": "011480007902",
+    "requestId": "1796702483408004",
+    "channelId": "4"
+   },
+   "params": {
+    "requestId": "1796702483408004",
+    "channelId": "4"
+   }
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "res_code": "00000",
+    "res_message": "Operation success",
+    "result": {
+     "resultCode": "2034",
+     "errorCode": "CC-S-SALES-00152",
+     "requestId": "1796702483408004",
+     "resultMsg": "The subscriber has same subscription event order not completed.",
+     "errorMsg": "errorCode = [CC-S-SALES-00152] errorDesc = [The subscriber has been terminated or has same subscription event order not completed, service number 011480007902.]\n\tat com.ztesoft.zsmart.bss.cc.coreapi.helper.OrderHelper.executeFlow(OrderHelper.java:543)\n\tat com.ztesoft.zsmart.bss.cc.coreapi.helper.OrderHelper.dispatchOrder(OrderHelper.java:340)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.dispatchOrder(ReloadServiceImpl.java:282)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.handleEnableAutoReload(ReloadServiceImpl.java:166)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.service.ReloadServiceImpl.setAutoReload(ReloadServiceImpl.java:98)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.impl.customer.controller.ReloadApiController.setAutoReload(ReloadApiController.java:69)\n\tat sun.reflect.GeneratedMethodAccessor5569.invoke(Unknown Source)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:204)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:132)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:854)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:765)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:555)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)\n\tat javax.servlet.http.HttpServlet.service(HttpServlet.java:623)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat com.ztesoft.zsmart.bss.post.crm.rest.common.ContentCachingRequestWrapperFilter.doFilter(ContentCachingRequestWrapperFilter.java:27)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:166)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:142)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:491)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:127)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)\n\tat org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1309)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1854)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)\n\tat java.lang.Thread.run(Thread.java:750)\n"
+    }
+   },
+   "elapsed_ms": 1106,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "终态 enabled=N（最后一个 Y 丢失）或 day=1/day 缺失 -> 切换丢失复现",
+  "checks": []
+ },
+ {
+  "ts": "2026-12-08T04:01:35+00:00",
+  "case_id": "SCN-7193-01.R4.final",
+  "request": {
+   "msisdn": "011480007902"
+  },
+  "response": {
+   "http_status": 200,
+   "body": {
+    "final_state": {
+     "autoReloadDetailDtoList": [
+      {
+       "autoReloadType": "2",
+       "lowBalanceThreshold": null,
+       "reloadAmount": "10",
+       "reloadDayofMonth": "1",
+       "reloadDaysofExpire": null
+      }
+     ],
+     "autoReloadEnabled": "Y"
+    }
+   },
+   "elapsed_ms": null,
+   "error": null
+  },
+  "verdict": "FAIL",
+  "notes": "enabled=Y detail[2].reloadDayofMonth='1' != '15'（旧值覆盖?）",
+  "checks": []
+ }
+]

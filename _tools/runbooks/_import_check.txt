@@ -1,0 +1,11 @@
+TC01_prepaid               OK  (uses kit, no raw deps, main=main)
+TC02_postpaid              OK  (uses kit, no raw deps, main=main)
+TC03_conversion            OK  (uses kit, no raw deps, main=main)
+TC04_billpayment           OK  (uses kit, no raw deps, main=main)
+TC05_changesim             OK  (uses kit, no raw deps, main=main)
+TC06_recharge              OK  (uses kit, no raw deps, main=main)
+TC07_addon                 OK  (uses kit, no raw deps, main=main)
+TC0809_conversion_etc      OK  (uses kit, no raw deps, main=main)
+TC1011_msisdn_term         OK  (uses kit, no raw deps, main=main)
+---
+ALL 9 RUNBOOKS IMPORT OK

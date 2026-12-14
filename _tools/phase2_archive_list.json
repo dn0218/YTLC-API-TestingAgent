@@ -1,0 +1,93 @@
+{
+  "comment": "Phase 1 audit §4.1 (61 process files / ~41MB). Sensitive credential files are handled separately by phase2_quarantine.py and therefore absent here. _recon_phase1/ archived whole (9 files incl. 8 leftovers).",
+  "groups": {
+    "10_har_captures": [
+      "10.26.128.13_login.txt",
+      "10.26.128.13_token.txt"
+    ],
+    "20_encoding_fossils": [
+      "_dec_BRAIN.txt",
+      "_dec_INDEX.txt",
+      "_dec_TC01.txt",
+      "_dec_TC02.txt",
+      "_dec_api.txt",
+      "_dec_d8.txt",
+      "_dec_db.txt"
+    ],
+    "30_brain_index_dumps": [
+      "_brain_dump.txt",
+      "_brain_tc05.txt",
+      "_read_brain.txt",
+      "_read_idx.txt",
+      "_read_map.txt",
+      "_idx_dump.txt"
+    ],
+    "40_har_extracts_sensitive": [
+      "_login_extract1.txt",
+      "_login_extract2.txt"
+    ],
+    "50_probe_stdout": [
+      "_diag_canary.out",
+      "_diag_tc10_retry.out",
+      "_diag_unreserve.out"
+    ],
+    "60_tc_run_logs": [
+      "_tc0305_report_out.txt",
+      "_tc03_run_log.txt",
+      "_tc05_1016_out.txt",
+      "_tc05_binding_out.txt",
+      "_tc05_run_log.txt",
+      "_tc05_run_log2.txt"
+    ],
+    "70_adhoc_scripts": [
+      "_tmp_ev_sql.py",
+      "_tmp_ev_sql2.py",
+      "_tmp_ev_sql3.py",
+      "_tmp_har.py",
+      "_tmp_hunt2.py",
+      "_tmp_r1_verify.py",
+      "_tmp_r1b.py",
+      "_tmp_recon1.py",
+      "_tmp_recon2.py",
+      "_tmp_recon3.py",
+      "_probe_idx.py"
+    ],
+    "80_db_discover_snapshots": [
+      "db_discover.txt",
+      "db_discover10.txt",
+      "db_discover11.txt",
+      "db_discover12.txt",
+      "db_discover13.txt",
+      "db_discover14.txt",
+      "db_discover15.txt",
+      "db_discover16.txt",
+      "db_discover2.txt",
+      "db_discover3.txt",
+      "db_discover4.txt",
+      "db_discover5.txt",
+      "db_discover6.txt",
+      "db_discover7.txt",
+      "db_discover8.txt",
+      "db_discover9.txt",
+      "db_final.txt",
+      "db_final2.txt"
+    ],
+    "90_misc_debris": [
+      "TRUNC(SYSDATE)",
+      "probe.txt",
+      "shared_brain.md.lock",
+      "task_progress.md.lock"
+    ],
+    "95_recon_scripts": [
+      "_recon_phase1/brain_skel.py",
+      "_recon_phase1/more_out.txt",
+      "_recon_phase1/openapi_stat.py",
+      "_recon_phase1/rd.py",
+      "_recon_phase1/scan_final.py",
+      "_recon_phase1/scan_more.py",
+      "_recon_phase1/scan_secrets.py",
+      "_recon_phase1/skel_all.py",
+      "_recon_phase1/skel_out.txt"
+    ]
+  }
+}

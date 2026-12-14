@@ -1,0 +1,8278 @@
+{
+ "_meta": {
+  "generated_at": "2026-12-11T14:12:12",
+  "source": "Default module.openapi.json (1.4MB, openapi 3.1.0)",
+  "servers": [
+   {
+    "url": "http://10.26.128.7:9097/api/transferRest",
+    "description": "YTLC-BETA"
+   }
+  ],
+  "total_operations": 179,
+  "cleaning": "151 处失效示例 token 未复制进本索引；auth_type 统一 env_token_header",
+  "stats": {
+   "by_method": {
+    "GET": 59,
+    "POST": 118,
+    "PUT": 1,
+    "DELETE": 1
+   },
+   "known_enriched": 16,
+   "write_ops": 120,
+   "read_ops": 59
+  }
+ },
+ "operations": [
+  {
+   "op_id": "POST /billPayment",
+   "path": "/billPayment",
+   "method": "POST",
+   "summary": "billPayment",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "channelId=24 (USSP) 实测可用",
+    "金额单位分（1RM=10000）"
+   ],
+   "related_tables": [
+    "CC.BILL",
+    "CC.ACCT",
+    "CRM.EVENT_PAYMENT"
+   ],
+   "v26_tc": "TC-04",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "paymentAmount",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "accountNumber",
+    "paymentAmount",
+    "paymentTxnDtoList",
+    "jomPayInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /changeMsisdn",
+   "path": "/changeMsisdn",
+   "method": "POST",
+   "summary": "changeMsisdn",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "newMsisdn 必须先经 /reserveMsisdn 预约（否则 1011 'The status of new MSISDN is not correct.'）",
+    "新号来源 GET /queryMsisdnList?commonPoolFlag=Y（仅 DB 态 A 不够）",
+    "dealerBranchCode 必须省略；channelId=4 可用，24 在存在重复待处理订单时 1019"
+   ],
+   "related_tables": [
+    "CC.ACC_NBR",
+    "CRM.CUST_ORDER"
+   ],
+   "v26_tc": "TC-10",
+   "notes": "proven winner custOrderNo=1220948；DB 新旧号码状态翻转复核 PASS。",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "operationType",
+    "channelId",
+    "msisdnInfoDtoList"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "operationType",
+    "msisdnInfoDtoList",
+    "orderReasonCode",
+    "orderComments",
+    "portId",
+    "paymentTxnDtoList",
+    "eligibleCheck",
+    "externalOrderNo",
+    "donorOperator",
+    "activateImmediately",
+    "portInReferenceId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /changeSimCard",
+   "path": "/changeSimCard",
+   "method": "POST",
+   "summary": "changeSimCard",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "oldICCID 从 SIM_NBR↔SIM_CARD 链考古（kb/schema/core_join_chain）",
+    "目标 ICCID 需未绑定（SIM_CARD.IS_BINDING_FLAG='N'）"
+   ],
+   "related_tables": [
+    "CC.SIM_CARD",
+    "CC.SIM_NBR",
+    "CC.ACC_NBR",
+    "CRM.CUST_ORDER"
+   ],
+   "v26_tc": "TC-05",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "msisdn",
+    "simType",
+    "activateImmediately",
+    "channelId",
+    "oldICCID"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "simType",
+    "newICCID",
+    "oldICCID",
+    "orderReasonCode",
+    "orderComments",
+    "activateImmediately",
+    "paymentTxnDtoList",
+    "eligibleCheck",
+    "externalOrderNo",
+    "priceInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /newConnection",
+   "path": "/newConnection",
+   "method": "POST",
+   "summary": "newConnection",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "dealerBranchCode 必须省略（传任意值 1003 'The dealer branch code does not exist.'）",
+    "agreementPlanCode 用实测锚点 100044（49.00 RM）",
+    "newConnectionDtoList[].newBillingAcctInfo 为 item 级必填（accountName+billingAddressInfo 完整地址）",
+    "paymentTxnDtoList 金额 = queryEstimateETC/qryFeeTotal 实时计算值",
+    "不传 msisdn+simICCID 时系统走 dummy 分配（订单复核看 CC.ACC_NBR dummy 号）"
+   ],
+   "related_tables": [
+    "CRM.CUST_ORDER",
+    "CRM.ORDER_ITEM",
+    "CC.SUBS",
+    "CC.ACC_NBR",
+    "CC.SIM_CARD",
+    "CC.ACCT"
+   ],
+   "v26_tc": "TC-01",
+   "notes": "v26 proven winner custOrderNo=1220992；异步终态 queryOrderHis C=完成（settle 4~5s）。",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custCode",
+    "newConnectionDtoList",
+    "billingAcctInfo",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "eligibleCheck",
+    "billingAcctInfo",
+    "newConnectionDtoList",
+    "paymentTxnDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /purchaseAddon",
+   "path": "/purchaseAddon",
+   "method": "POST",
+   "summary": "purchaseAddon(订购资费)",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "channelId=34 (XPORTAL) + Accept-Language 头实测可用",
+    "付费包必须带 paymentTxnDtoList（01=cash），金额= queryAvailableAddon withBalance.totalPriceInclTax",
+    "enableAutoRenew 只在 autoRenewal=Y 的 offer 上传"
+   ],
+   "related_tables": [
+    "CRM.CUST_ORDER",
+    "CRM.ORDER_ITEM",
+    "CC.PROD"
+   ],
+   "v26_tc": "TC-07",
+   "notes": "",
+   "params": [
+    {
+     "name": "Accept-Language",
+     "in": "header",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "msisdn",
+    "offerOrderDtoList",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "sourceSubsId",
+    "offerOrderDtoList",
+    "effectiveDate",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo",
+    "priceInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAutoPaymentStatus",
+   "path": "/queryAutoPaymentStatus",
+   "method": "GET",
+   "summary": "queryAutoPaymentStatus",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [
+    "autoType 必须数字 1/2/3（传 RELOAD 报 1011）"
+   ],
+   "related_tables": [
+    "CC.AUTO_PAY"
+   ],
+   "v26_tc": "7193 复核",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "autoType",
+     "in": "query",
+     "required": true,
+     "description": "1: query auto reload, 2: auto billing, 3: auto renewal"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAvailableAddon",
+   "path": "/queryAvailableAddon",
+   "method": "GET",
+   "summary": "queryAvailableAddon",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [
+    "CC.OFFER",
+    "CC.AGREEMENT"
+   ],
+   "v26_tc": "TC-07 前置",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "addonType",
+     "in": "query",
+     "required": false,
+     "description": "UNLIMIT_ADD_ON_PLAN，TONNAGE_ADD_ON_PLAN，HOTSPOT_ADD_ON_PLAN,IDD,ROAMING,TOP_UP_ADD_ON"
+    },
+    {
+     "name": "offerType",
+     "in": "query",
+     "required": false,
+     "description": "3: Related Product, 4: Addon. Default value 4."
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false,
+     "description": "Add-on category code to filter available add-ons. Multiple values could be like 'L3_03_03_02,L4_03_03_07_02'"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryEstimateETC",
+   "path": "/queryEstimateETC",
+   "method": "GET",
+   "summary": "queryEstimateETC",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [
+    "CC.PROD",
+    "CC.AGREEMENT"
+   ],
+   "v26_tc": "TC-08/09 前置",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "collectionDate",
+     "in": "query",
+     "required": true,
+     "description": "dd-mm-yyyy"
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "targetAgreementPlanCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryMsisdnList",
+   "path": "/queryMsisdnList",
+   "method": "GET",
+   "summary": "queryMsisdnList",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [
+    "channelId 必传（缺失 1001，DEF-3）",
+    "dealerBranchCode 传叶节点 ORG_CODE（如 A77820002MN→63656）才生效；非叶节点返回空列表",
+    "无二层映射渠道（如 ch2）在缺陷环境走 POOL_ONLY/报错路径需金丝雀先验证"
+   ],
+   "related_tables": [
+    "CRM.ACC_NBR",
+    "CC2.CONFIG_ITEM_PARAM",
+    "CONTACT_CHANNEL",
+    "BFM_ORG"
+   ],
+   "v26_tc": "7193-R2 矩阵",
+   "notes": "缺陷 DEF-1/2/3 档案见 kb/playbooks/defect_7193_querymsisdnlist.md；副作用=返回号被软锁 T（teardown 定点释放）。",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "noOfMsisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "commonPoolFlag",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "pattern",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "numberGrade",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "simICCID",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "subsPlanCode",
+     "in": "query",
+     "required": false,
+     "description": "return the resource available to this subscription plan."
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryOrderHis",
+   "path": "/queryOrderHis",
+   "method": "GET",
+   "summary": "queryOrderHis",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [
+    "异步终态轮询：settle 4~5s + 1s 退避；orderState G=受理中 C=完成"
+   ],
+   "related_tables": [
+    "CRM.CUST_ORDER"
+   ],
+   "v26_tc": "终态轮询",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false,
+     "description": "At least one of msisdn, accountNumber, or custCode is required"
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false,
+     "description": "At least one of msisdn, accountNumber, or custCode is required"
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": false,
+     "description": "At least one of msisdn, accountNumber, or custCode is required"
+    },
+    {
+     "name": "sourceMsisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "fromDate",
+     "in": "query",
+     "required": false,
+     "description": "dd-mm-yyyy"
+    },
+    {
+     "name": "toDate",
+     "in": "query",
+     "required": false,
+     "description": "dd-mm-yyyy"
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "subsEventId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custOrderNo",
+     "in": "query",
+     "required": false,
+     "description": "Customer order number"
+    },
+    {
+     "name": "externalOrderNo",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "orderStatus",
+     "in": "query",
+     "required": false,
+     "description": "Order item status"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryReloadList",
+   "path": "/queryReloadList",
+   "method": "GET",
+   "summary": "queryReloadList",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [
+    "CC.AUTO_PAY"
+   ],
+   "v26_tc": "7193 边界源",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false,
+     "description": "dealer branch code"
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false,
+     "description": "subs.acc_nbr"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /querySubsPlanForConversion",
+   "path": "/querySubsPlanForConversion",
+   "method": "GET",
+   "summary": "querySubsPlanForConversion",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [
+    "CC.MD_PLAN_CONVERSION_MBSC_0731",
+    "CC.PROD",
+    "CC.OFFER"
+   ],
+   "v26_tc": "TC-02 前置",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "paidFlag",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "conversionType",
+     "in": "query",
+     "required": false,
+     "description": "Indicate which kind of operation will be performed on the filter target plan. 1: Brand Shift 2: Shift to Postpaid 3: Shift to Prepaid 4: Change Main Product 5: Change Agreement"
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false,
+     "description": "agreement category code"
+    },
+    {
+     "name": "agreementGroupCode",
+     "in": "query",
+     "required": false,
+     "description": "Defined agreement group code to filter the agreement plans."
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /recharge",
+   "path": "/recharge",
+   "method": "POST",
+   "summary": "recharge Copy",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "amount 用 RECHARGE_DENOMINATION 档位（单位分，1RM=10000）"
+   ],
+   "related_tables": [
+    "CRM.EVENT_PAYMENT",
+    "CC.ACCT",
+    "CC.BAL"
+   ],
+   "v26_tc": "TC-06",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "rechargeType",
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "rechargeType",
+    "rechargeAmount",
+    "voucherPIN",
+    "paymentTxnInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /reserveMsisdn",
+   "path": "/reserveMsisdn",
+   "method": "POST",
+   "summary": "reserveMsisdn",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [
+    "CC.ACC_NBR"
+   ],
+   "v26_tc": "TC-10 前置",
+   "notes": "成功后号码 ACC_NBR_STATE A→R。",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /subsPlanConversion",
+   "path": "/subsPlanConversion",
+   "method": "POST",
+   "summary": "subsPlanConversion",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "转化矩阵需 MD_PLAN_CONVERSION 匹配（见 kb/schema/plan_dicts）"
+   ],
+   "related_tables": [
+    "CRM.CUST_ORDER",
+    "CC.PROD",
+    "CC.AGREEMENT"
+   ],
+   "v26_tc": "TC-02",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "msisdn",
+    "targetSubsPlanCode",
+    "channelId",
+    "targetAgreementPlanCode"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "targetSubsPlanCode",
+    "targetAgreementPlanCode",
+    "newICCID",
+    "accountNumber",
+    "goodsDetailDtoList",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo",
+    "activateImmediately",
+    "priceInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /termination",
+   "path": "/termination",
+   "method": "POST",
+   "summary": "termination",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [
+    "仅 postpaid（prepaid 号 9999 CC-S-SALES-00007，无订单无状态变更）",
+    "eligibleCheck=Y 仅校验（custOrderNo=null，isEligible 回显）；=N 或缺省才实际受理",
+    "terminationType 枚举校验生效（非法 1001）；号不存在 2035"
+   ],
+   "related_tables": [
+    "CRM.CUST_ORDER",
+    "CC.SUBS",
+    "CC.PROD"
+   ],
+   "v26_tc": "TC-11",
+   "notes": "proven winner custOrderNo=1220955（受理后 G=处理中，销户异步）。",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "terminationType",
+    "channelId",
+    "msisdn"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "terminationType",
+    "subSimICCID",
+    "orderReasonCode",
+    "orderComments",
+    "refundBankInfo",
+    "paymentAmount",
+    "paymentTxnDtoList",
+    "eligibleCheck",
+    "externalOrderNo",
+    "generateHotbill"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /OfferChangeNotify",
+   "path": "/OfferChangeNotify",
+   "method": "POST",
+   "summary": "offerChangeNotify",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /UpdateLocation",
+   "path": "/UpdateLocation",
+   "method": "POST",
+   "summary": "UpdateLocation",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "mcc",
+    "mnc",
+    "time",
+    "msisdn",
+    "imsi"
+   ],
+   "body_properties": [
+    "hlrid",
+    "mcc",
+    "mnc",
+    "imsi",
+    "msisdn",
+    "imei",
+    "time"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /activationOrder",
+   "path": "/activationOrder",
+   "method": "POST",
+   "summary": "activationOrder",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId"
+   ],
+   "body_properties": [
+    "requestId",
+    "dealerBranchCode",
+    "orderItemId",
+    "partyType",
+    "partyCode",
+    "channelId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /activeOrder",
+   "path": "/activeOrder",
+   "method": "POST",
+   "summary": "activeOrder",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custOrderNo",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custOrderNo",
+    "activeOrderType",
+    "inventoryDetailDtoList",
+    "inventoryValidationFlag",
+    "portId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /addPortInRequest",
+   "path": "/addPortInRequest",
+   "method": "POST",
+   "summary": "addPortInRequest",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "portInReferenceId",
+    "donorOperator",
+    "orderItemNo",
+    "donorMsisdn",
+    "simICCID",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "orderItemNo",
+    "portInReferenceId",
+    "donorOperator",
+    "donorMsisdn",
+    "simICCID",
+    "msisdn",
+    "password"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /adjustmentForPostpaid",
+   "path": "/adjustmentForPostpaid",
+   "method": "POST",
+   "summary": "adjustmentForPostpaid Copy",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "accountNumber",
+    "amount",
+    "adjustmentReason",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "accountNumber",
+    "amount",
+    "adjustmentReason",
+    "creditNoteType",
+    "debitNoteType",
+    "applyTax",
+    "remarks"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /adjustmentForPrepaid",
+   "path": "/adjustmentForPrepaid",
+   "method": "POST",
+   "summary": "adjustmentForPrepaid",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "amount",
+    "adjustmentReason",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "amount",
+    "adjustmentReason",
+    "acctItemTypeCode",
+    "absoluteExpDate",
+    "daysRelativeToExpiryDate",
+    "daysRelativeToCurrentDate",
+    "remarks"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /api/login",
+   "path": "/api/login",
+   "method": "POST",
+   "summary": "Untitled Endpoint",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /balanceLoan",
+   "path": "/balanceLoan",
+   "method": "POST",
+   "summary": "balanceLoan",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "amount",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "amount"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/basicAuth",
+   "path": "/bank-api/basicAuth",
+   "method": "POST",
+   "summary": "基础认证（返回固定长度的随机 Token）",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "channelId",
+     "in": "header",
+     "required": true,
+     "description": "渠道ID（仅打印日志，不参与业务）"
+    },
+    {
+     "name": "portalAppKey",
+     "in": "header",
+     "required": true,
+     "description": "应用密钥（仅打印日志，不参与业务）"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/createPaymentOrder",
+   "path": "/bank-api/createPaymentOrder",
+   "method": "POST",
+   "summary": "创建支付订单",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/getEwalletList",
+   "path": "/bank-api/getEwalletList",
+   "method": "POST",
+   "summary": "获取电子钱包列表",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId"
+   ],
+   "body_properties": [
+    "requestId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/getFpxBankList",
+   "path": "/bank-api/getFpxBankList",
+   "method": "POST",
+   "summary": "获取 FPX 银行列表（含个人/企业分类）",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId"
+   ],
+   "body_properties": [
+    "requestId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/getIpay88IPPInstallmentList",
+   "path": "/bank-api/getIpay88IPPInstallmentList",
+   "method": "POST",
+   "summary": "获取分期列表（未实现，返回空对象）",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/getPaymentStatus",
+   "path": "/bank-api/getPaymentStatus",
+   "method": "POST",
+   "summary": "查询支付状态（随机返回 Approved/Declined/Pending）",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/recurring-payment",
+   "path": "/bank-api/recurring-payment",
+   "method": "POST",
+   "summary": "托收扣款（结果由 recurringResult 配置控制）",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bank-api/xpay/payment/ws/v1/json/postPayment",
+   "path": "/bank-api/xpay/payment/ws/v1/json/postPayment",
+   "method": "POST",
+   "summary": "FPX 自动跳转页面（返回完整 HTML）",
+   "tags": [
+    "BankAPI Mock"
+   ],
+   "has_operation_id": true,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/account/balance/available-more/list",
+   "path": "/bcare/services/account/balance/available-more/list",
+   "method": "POST",
+   "summary": "查询余额信息",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "acctId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "acctId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/acct-manage/acct/update",
+   "path": "/bcare/services/acct-manage/acct/update",
+   "method": "POST",
+   "summary": "修改账户资料",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "acctId",
+    "acctNbr",
+    "acctName",
+    "acctPICName",
+    "acctPICAlternateMobileNumber",
+    "acctPICEmailAddress",
+    "zipCode",
+    "city",
+    "state",
+    "custAddressAddress1",
+    "custAddressAddress2",
+    "randomNum",
+    "code",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "acctId",
+    "acctNbr",
+    "acctName",
+    "acctPICName",
+    "acctPICAlternateMobileNumber",
+    "acctPICEmailAddress",
+    "zipCode",
+    "city",
+    "state",
+    "custAddressAddress1",
+    "custAddressAddress2",
+    "randomNum",
+    "code",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/bankpayment/update-pay-result",
+   "path": "/bcare/services/bankpayment/update-pay-result",
+   "method": "POST",
+   "summary": "update-pay-result",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "paymentStatus",
+    "orderId"
+   ],
+   "body_properties": [
+    "paymentStatus",
+    "orderId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/cust-manage/biz-activation-order",
+   "path": "/bcare/services/cust-manage/biz-activation-order",
+   "method": "POST",
+   "summary": "bizSimReplacementActivationOrderService",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "subsId",
+    "orderItemNo",
+    "iccid"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/cust-manage/biz-sim-replacement",
+   "path": "/bcare/services/cust-manage/biz-sim-replacement",
+   "method": "POST",
+   "summary": "换卡",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId",
+    "reactivationDate",
+    "eligibleCheck",
+    "paymentInfo"
+   ],
+   "body_properties": [
+    "subsId",
+    "reactivationDate",
+    "eligibleCheck",
+    "paymentInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /bcare/services/cust/query-cust-for-busi",
+   "path": "/bcare/services/cust/query-cust-for-busi",
+   "method": "GET",
+   "summary": "查询客户信息",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "custId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/do-agreement-conversion",
+   "path": "/bcare/services/do-agreement-conversion",
+   "method": "POST",
+   "summary": "do-agreement-conversion",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "paymentInfoDto",
+    "eligibleCheck",
+    "agreementPlanCode",
+    "subsId",
+    "isOnlyAgreementPenaltyFee",
+    "etcCollectionDate"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/product/price/package/available/list",
+   "path": "/bcare/services/product/price/package/available/list",
+   "method": "POST",
+   "summary": "查询订户可订购资费列表",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId"
+   ],
+   "body_properties": [
+    "subsId",
+    "countryCode",
+    "addonType",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/profile/acct/query-acct-detail",
+   "path": "/bcare/services/profile/acct/query-acct-detail",
+   "method": "POST",
+   "summary": "查询账户详情",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "acctId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "acctId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/profile/acct/query-list-of-acct",
+   "path": "/bcare/services/profile/acct/query-list-of-acct",
+   "method": "POST",
+   "summary": "查询账户列表",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custId",
+    "postPaid",
+    "acctName",
+    "acctNbr",
+    "size",
+    "current",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "custId",
+    "postPaid",
+    "acctName",
+    "acctNbr",
+    "size",
+    "current",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /bcare/services/qry-agreement",
+   "path": "/bcare/services/qry-agreement",
+   "method": "GET",
+   "summary": "qry-agreement",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "subsId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/query/order-his/page",
+   "path": "/bcare/services/query/order-his/page",
+   "method": "POST",
+   "summary": "查询订单",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "accountNumber",
+    "accountName",
+    "custCode",
+    "fromDate",
+    "toDate",
+    "subsEventId",
+    "custOrderNo",
+    "imsi",
+    "iccid",
+    "invoiceNumber",
+    "orderStatus",
+    "agreementName",
+    "size",
+    "current",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "msisdn",
+    "accountNumber",
+    "accountName",
+    "custCode",
+    "fromDate",
+    "toDate",
+    "subsEventId",
+    "custOrderNo",
+    "imsi",
+    "iccid",
+    "invoiceNumber",
+    "orderStatus",
+    "agreementName",
+    "size",
+    "current",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/recharge/query-recharge-denomination-rule",
+   "path": "/bcare/services/recharge/query-recharge-denomination-rule",
+   "method": "POST",
+   "summary": "预付费订户查询可充值面额列表",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "subsId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/sim-manage/activation-user-order",
+   "path": "/bcare/services/sim-manage/activation-user-order",
+   "method": "POST",
+   "summary": "doUserActivation",
+   "tags": [
+    "com.ztesoft.zsmart.bss.post.crm.rest.impl.bcare.order.controller.SimManageController"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "orderItemNo",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "orderItemNo",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /bcare/services/sim-manage/query-sim-summary",
+   "path": "/bcare/services/sim-manage/query-sim-summary",
+   "method": "GET",
+   "summary": "querySimSummary",
+   "tags": [
+    "com.ztesoft.zsmart.bss.post.crm.rest.impl.bcare.order.controller.SimManageController"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "custId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/sim-manage/reactivation",
+   "path": "/bcare/services/sim-manage/reactivation",
+   "method": "POST",
+   "summary": "doReactivation",
+   "tags": [
+    "com.ztesoft.zsmart.bss.post.crm.rest.impl.bcare.order.controller.SimManageController"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId",
+    "paymentInfoDto",
+    "eligibleCheck",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "subsId",
+    "paymentInfoDto",
+    "eligibleCheck",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/agreement/detail",
+   "path": "/bcare/services/subs/agreement/detail",
+   "method": "POST",
+   "summary": "查询合约详情",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "body_properties": [
+    "subsId",
+    "curCustId",
+    "partyTypeDto"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/change/user-name",
+   "path": "/bcare/services/subs/change/user-name",
+   "method": "POST",
+   "summary": "修改订户名称",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId",
+    "userName"
+   ],
+   "body_properties": [
+    "subsId",
+    "userName"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/package/delete",
+   "path": "/bcare/services/subs/package/delete",
+   "method": "POST",
+   "summary": "packageDelete",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId"
+   ],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "subsId",
+    "deletePackageList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/package/order",
+   "path": "/bcare/services/subs/package/order",
+   "method": "POST",
+   "summary": "packageOrder",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "orderPackage",
+    "subsId"
+   ],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "paymentInfoDto",
+    "eligibleCheck",
+    "subsId",
+    "orderPackage"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/query-list-of-subs",
+   "path": "/bcare/services/subs/query-list-of-subs",
+   "method": "POST",
+   "summary": "订户列表查询",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "size",
+    "current",
+    "custId",
+    "acctId",
+    "acctNbr",
+    "msisdn",
+    "agreementStatus",
+    "lineStatus",
+    "brandName",
+    "agreementName"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/query-subs-detail",
+   "path": "/bcare/services/subs/query-subs-detail",
+   "method": "POST",
+   "summary": "订户详情查询",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId"
+   ],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "subsId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/sim-manage/query-sim-detail",
+   "path": "/bcare/services/subs/sim-manage/query-sim-detail",
+   "method": "POST",
+   "summary": "querySubsSimDetail",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsId"
+   ],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "subsId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/subs/sim-manage/query-sim-page",
+   "path": "/bcare/services/subs/sim-manage/query-sim-page",
+   "method": "POST",
+   "summary": "querySubsSimPage",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "size",
+    "current",
+    "custId",
+    "msisdn",
+    "userName",
+    "agreementName",
+    "iccid",
+    "agreementStatus",
+    "type"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/suspend",
+   "path": "/bcare/services/suspend",
+   "method": "POST",
+   "summary": "suspend",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "paymentInfoDto",
+    "eligibleCheck",
+    "subsId",
+    "reactivationDate"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /bcare/services/unactivated-sim/detail",
+   "path": "/bcare/services/unactivated-sim/detail",
+   "method": "GET",
+   "summary": "queryUnactivatedSimDetail",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "orderItemNo",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "curCustId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /bcare/services/unactivated-sim/page",
+   "path": "/bcare/services/unactivated-sim/page",
+   "method": "POST",
+   "summary": "queryUnactivatedSimPage",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [
+    "curCustId",
+    "partyTypeDto",
+    "custId",
+    "msisdn",
+    "userName",
+    "agreementName",
+    "iccid",
+    "pageIndex",
+    "pageSize"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /cancelOrder",
+   "path": "/cancelOrder",
+   "method": "POST",
+   "summary": "cancelOrder",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custOrderNo",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custOrderNo",
+    "cancelReason",
+    "portInReferenceId",
+    "cancelMNPOnly",
+    "cancelComments",
+    "cancelMode",
+    "refundBankInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /changeHierarchyType",
+   "path": "/changeHierarchyType",
+   "method": "POST",
+   "summary": "changeHierarchyType",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "oldSuperMaster",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "oldSuperMaster",
+    "orderReasonCode",
+    "orderComments",
+    "eligibleCheck",
+    "paymentTxnDtoList",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /changePassword",
+   "path": "/changePassword",
+   "method": "POST",
+   "summary": "changePassword",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "custEmail",
+    "oldPassword",
+    "newPassword",
+    "oldDevicePassword",
+    "newDevicePassword"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /changeSubsType",
+   "path": "/changeSubsType",
+   "method": "POST",
+   "summary": "changeSubsType",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "orderReasonCode",
+    "orderComments",
+    "paymentTxnDtoList",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /changeSubscriberStatus",
+   "path": "/changeSubscriberStatus",
+   "method": "POST",
+   "summary": "changeSubscriberStatus",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "subsEventId",
+    "channelId",
+    "msisdn"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "subsEventId",
+    "processDate",
+    "reactivationDate",
+    "forfeitCreditFlag",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /createCustomer",
+   "path": "/createCustomer",
+   "method": "POST",
+   "summary": "createCustomer Copy",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "securityType",
+    "securityId",
+    "requestId",
+    "custName",
+    "custAddressDtoList",
+    "custType",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custType",
+    "securityId",
+    "securityType",
+    "securityInfo",
+    "custName",
+    "gender",
+    "birthDate",
+    "tin",
+    "race",
+    "occupation",
+    "title",
+    "customerGroup",
+    "identityType",
+    "identityId",
+    "SSTRegistrationNumber",
+    "custAddressDtoList",
+    "custContactDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /dealerMsisdnTransfer",
+   "path": "/dealerMsisdnTransfer",
+   "method": "POST",
+   "summary": "dealerMsisdnTransfer",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdnFrom",
+    "newOrgCode",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdnFrom",
+    "msisdnTo",
+    "oldOrgCode",
+    "newOrgCode"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /dealerSimTransfer",
+   "path": "/dealerSimTransfer",
+   "method": "POST",
+   "summary": "dealerSimTransfer",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "iccidFrom",
+    "newOrgCode",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "iccidFrom",
+    "iccidTo",
+    "oldOrgCode",
+    "newOrgCode"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /downloadHotbill",
+   "path": "/downloadHotbill",
+   "method": "POST",
+   "summary": "downloadHotbill",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "accountNumber"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /downloadInvoice",
+   "path": "/downloadInvoice",
+   "method": "POST",
+   "summary": "downloadInvoice",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "invoiceNumber",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "invoiceNumber"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /eligibleCheck",
+   "path": "/eligibleCheck",
+   "method": "POST",
+   "summary": "eligibleCheck",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "subsEventId",
+    "securityType",
+    "securityId",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "subsEventId",
+    "securityType",
+    "securityId",
+    "orderReasonCode",
+    "newconnectionCheckDtoList",
+    "planConversionCheckList",
+    "offerPurchaseCheckDtoList",
+    "changeMsisdnCheckList",
+    "changeSimCardCheckList",
+    "simExtensionCheckList",
+    "terminationCheckList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /epinOperation",
+   "path": "/epinOperation",
+   "method": "POST",
+   "summary": "EpinCardOperation",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "startCardNo",
+    "endCardNo",
+    "sessionId",
+    "contactChannelId",
+    "channelId",
+    "dealerBranchCode",
+    "requestId"
+   ],
+   "body_properties": [
+    "startCardNo",
+    "endCardNo",
+    "sessionId",
+    "contactChannelId",
+    "channelId",
+    "dealerBranchCode",
+    "requestId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /genRebateSql",
+   "path": "/genRebateSql",
+   "method": "POST",
+   "summary": "genRebateSql",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custCode",
+    "newConnectionDtoList",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "eligibleCheck",
+    "newConnectionDtoList",
+    "paymentTxnDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /generateAnnualStatement",
+   "path": "/generateAnnualStatement",
+   "method": "POST",
+   "summary": "generateAnnualStatement",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "year",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "accountNumber",
+    "year"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /generateHotbill",
+   "path": "/generateHotbill",
+   "method": "POST",
+   "summary": "generateHotbill",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [],
+   "body_required": [
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "accountNumber"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /generatePrepaidStatement",
+   "path": "/generatePrepaidStatement",
+   "method": "POST",
+   "summary": "generatePrepaidStatement",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "monthYear",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "monthYear",
+    "msisdn",
+    "accountNumber"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /issuingVoucher",
+   "path": "/issuingVoucher",
+   "method": "POST",
+   "summary": "issuingVoucher",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "voucherNbr",
+    "voucherNbrStart",
+    "voucherNbrEnd"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /multiLinePortOut",
+   "path": "/multiLinePortOut",
+   "method": "POST",
+   "summary": "multiLinePortOut",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [],
+   "body_required": [
+    "subsDtoList",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "portId",
+    "subsDtoList",
+    "eligibleCheck",
+    "orderReasonCode",
+    "orderComments",
+    "externalOrderNo",
+    "refundBankInfo",
+    "paymentAmount",
+    "paymentTxnDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /multiLineTermination",
+   "path": "/multiLineTermination",
+   "method": "POST",
+   "summary": "multiLineTermination_zq",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [],
+   "body_required": [
+    "subsDtoList",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "subsDtoList",
+    "eligibleCheck",
+    "orderReasonCode",
+    "orderComments",
+    "externalOrderNo",
+    "refundBankInfo",
+    "paymentAmount",
+    "paymentTxnDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /newBundlePlanCreation",
+   "path": "/newBundlePlanCreation",
+   "method": "POST",
+   "summary": "newBundlePlanCreation",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custCode",
+    "bundleCode",
+    "newBundleDtoList",
+    "activateImmediately",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "bundleCode",
+    "eligibleCheck",
+    "accountNumber",
+    "newBillingAcctInfo",
+    "activateImmediately",
+    "paymentMethodDtoList",
+    "autoBillingInfo",
+    "newBundleDtoList",
+    "paymentTxnDtoList",
+    "priceInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /newPortInBundlePlanCreation",
+   "path": "/newPortInBundlePlanCreation",
+   "method": "POST",
+   "summary": "newPortInBundlePlanCreation",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custCode",
+    "portInReferenceId",
+    "newBundleDtoList",
+    "donorOperator",
+    "bundleCode",
+    "activateImmediately",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "bundleCode",
+    "portInReferenceId",
+    "donorOperator",
+    "eligibleCheck",
+    "accountNumber",
+    "newBillingAcctInfo",
+    "activateImmediately",
+    "paymentMethodDtoList",
+    "autoBillingInfo",
+    "newBundleDtoList",
+    "paymentTxnDtoList",
+    "priceInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /newPortInConnection",
+   "path": "/newPortInConnection",
+   "method": "POST",
+   "summary": "newPortInConnection_zq",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "custCode",
+    "subsPlanOfferCode",
+    "portInNumber",
+    "donorOperator",
+    "paymentInfo",
+    "referenceId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "portInNumber",
+    "donorOperator",
+    "subsPlanOfferCode",
+    "simICCID",
+    "offerOrderDtoList",
+    "paymentInfo",
+    "referenceId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /newSimExtConnection",
+   "path": "/newSimExtConnection",
+   "method": "POST",
+   "summary": "newSimExtConnection",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "simExtensionDtoList",
+    "activateImmediately",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "activateImmediately",
+    "simExtensionDtoList",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /ocsService//adjustmentForPostpaid",
+   "path": "/ocsService//adjustmentForPostpaid",
+   "method": "POST",
+   "summary": "adjustmentForPostpaid_ZQ",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "accountNumber",
+    "amount",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "accountNumber",
+    "amount",
+    "creditNoteType",
+    "debitNoteType",
+    "applyTax",
+    "remarks"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /ocsService/queryAcctDto",
+   "path": "/ocsService/queryAcctDto",
+   "method": "GET",
+   "summary": "queryAcctDto",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "acctId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "acctNbr",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "eventTime",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /ocsService/queryCustDto",
+   "path": "/ocsService/queryCustDto",
+   "method": "GET",
+   "summary": "queryCustDto",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "custId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "eventTime",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /ocsService/querySubsDto",
+   "path": "/ocsService/querySubsDto",
+   "method": "GET",
+   "summary": "querySubsDto",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "subsId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "eventTime",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /ocsService/querySubsIdByMsisdn",
+   "path": "/ocsService/querySubsIdByMsisdn",
+   "method": "GET",
+   "summary": "querySubsIdByMsisdn",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "eventTime",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /paymentReverse",
+   "path": "/paymentReverse",
+   "method": "POST",
+   "summary": "paymentReverse",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "paymentId",
+    "reverseReason",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "paymentId",
+    "accountNumber",
+    "paymentDate",
+    "reverseReason"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /pet",
+   "path": "/pet",
+   "method": "POST",
+   "summary": "Add a new pet to the store",
+   "tags": [
+    "pet"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "PUT /pet",
+   "path": "/pet",
+   "method": "PUT",
+   "summary": "Update an existing pet",
+   "tags": [
+    "pet"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /pet/findByStatus",
+   "path": "/pet/findByStatus",
+   "method": "GET",
+   "summary": "Finds Pets by status",
+   "tags": [
+    "pet"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "status",
+     "in": "query",
+     "required": true,
+     "description": "Status values that need to be considered for filter"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "DELETE /pet/{petId}",
+   "path": "/pet/{petId}",
+   "method": "DELETE",
+   "summary": "Deletes a pet",
+   "tags": [
+    "pet"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "petId",
+     "in": "path",
+     "required": true,
+     "description": "Pet id to delete"
+    },
+    {
+     "name": "api_key",
+     "in": "header",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /pet/{petId}",
+   "path": "/pet/{petId}",
+   "method": "GET",
+   "summary": "Find pet by ID",
+   "tags": [
+    "pet"
+   ],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "petId",
+     "in": "path",
+     "required": true,
+     "description": "pet ID"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /portOutRequest",
+   "path": "/portOutRequest",
+   "method": "POST",
+   "summary": "portOutRequest",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId",
+    "msisdn",
+    "portId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "portId",
+    "refundBankInfo",
+    "paymentAmount",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /proformaBill",
+   "path": "/proformaBill",
+   "method": "POST",
+   "summary": "proformaBill",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "terminationDate",
+    "operationType",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "terminationDate",
+    "operationType"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /purchase-iqiyi-addon",
+   "path": "/purchase-iqiyi-addon",
+   "method": "POST",
+   "summary": "发送爱奇艺请求",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "vasOrderId",
+    "operation",
+    "vasProvider",
+    "vasOriginalOrderId",
+    "requestDateTime",
+    "vasData"
+   ],
+   "body_properties": [
+    "requestId",
+    "vasOrderId",
+    "operation",
+    "vasProvider",
+    "vasOriginalOrderId",
+    "requestDateTime",
+    "vasData"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAccountBalance",
+   "path": "/queryAccountBalance",
+   "method": "GET",
+   "summary": "queryAccountBalance",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false,
+     "description": "one of msisdn and accountNumber should be mandatory"
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false,
+     "description": "one of msisdn and accountNumber should be mandatory"
+    },
+    {
+     "name": "acctResCode",
+     "in": "query",
+     "required": false,
+     "description": "HOTSPOT_DATA,0"
+    },
+    {
+     "name": "unitTypeCode",
+     "in": "query",
+     "required": false,
+     "description": "Seconds,Bytes"
+    },
+    {
+     "name": "offerInstId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "offerCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAccountInfo",
+   "path": "/queryAccountInfo",
+   "method": "GET",
+   "summary": "queryAccountInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": true
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAcctBookHis",
+   "path": "/queryAcctBookHis",
+   "method": "GET",
+   "summary": "queryAcctBookHis",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "fromDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "toDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryActivatedOffer",
+   "path": "/queryActivatedOffer",
+   "method": "GET",
+   "summary": "queryActivatedOffer",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "offerType",
+     "in": "query",
+     "required": false,
+     "description": "3: Related Product, 4: Addon. Default value '4'"
+    },
+    {
+     "name": "offerCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "addonType",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAllMsisdnListForTest",
+   "path": "/queryAllMsisdnListForTest",
+   "method": "GET",
+   "summary": "queryAllMsisdnListForTest",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "noOfMsisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "commonPoolFlag",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "pattern",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "numberGrade",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "simICCID",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "subsPlanCode",
+     "in": "query",
+     "required": false,
+     "description": "return the resource available to this subscription plan."
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAvailableGoodsModel",
+   "path": "/queryAvailableGoodsModel",
+   "method": "GET",
+   "summary": "queryAvailableGoodsModel",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAvailableIP",
+   "path": "/queryAvailableIP",
+   "method": "GET",
+   "summary": "queryAvailableIP",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "ipType",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "apnName",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "region",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "staticIpType",
+     "in": "query",
+     "required": false,
+     "description": "The static IP type: PUBLIC, PRIVATE"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAvailableSim",
+   "path": "/queryAvailableSim",
+   "method": "GET",
+   "summary": "queryAvailableSim",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "dummyFlag",
+     "in": "query",
+     "required": false,
+     "description": "Y: Query dummy sim, N: eSim. By default, it would be N"
+    },
+    {
+     "name": "requestCnt",
+     "in": "query",
+     "required": false,
+     "description": "The quantity requested. By default, the system would return 10 sim card inforamtion."
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryAvailableSubsPlan",
+   "path": "/queryAvailableSubsPlan",
+   "method": "GET",
+   "summary": "queryAvailableSubsPlan",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "securityType",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "securityId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "paidFlag",
+     "in": "query",
+     "required": false,
+     "description": "The target plan paid type: Y: Postpaid N: Prepaid"
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false,
+     "description": "Agreement plan category code to filter available plans. (if there are multiple value, then separate by comma, e.g. L4_03_01_01_02,L4_03_02_03_04"
+    },
+    {
+     "name": "agreementGroupCode",
+     "in": "query",
+     "required": false,
+     "description": "Agreement plan group code to filter available plans."
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryBill",
+   "path": "/queryBill",
+   "method": "GET",
+   "summary": "queryBill",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "unpaidFlag",
+     "in": "query",
+     "required": false,
+     "description": "Default Y, only query unpaid bill(for lastbill)"
+    },
+    {
+     "name": "isTerminated",
+     "in": "query",
+     "required": false,
+     "description": "Default N, not including terminated subscriber"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryBundleByCategory",
+   "path": "/queryBundleByCategory",
+   "method": "GET",
+   "summary": "queryBundleByCategory",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false,
+     "description": "Bundle plan category code to filter available bundle plans. (if there are multiple values, then separate by comma, e.g. L4_03_01_01_02,L4_03_02_03_04)"
+    },
+    {
+     "name": "agreementPlanCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "bundleCode",
+     "in": "query",
+     "required": false,
+     "description": "The bundle plan code(if there are multiple values, then separate by comma)"
+    },
+    {
+     "name": "bundleType",
+     "in": "query",
+     "required": false,
+     "description": "Bundle plan type code. Only ‘POSTPAID_BUNDLE’ currently"
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false,
+     "description": "The page size of the request. Default value would be 20. Example: 100"
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false,
+     "description": "Requested Page Example: 1"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryBundlePlanForConversion",
+   "path": "/queryBundlePlanForConversion",
+   "method": "GET",
+   "summary": "queryBundlePlanForConversion",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "bundleType",
+     "in": "query",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryCDR",
+   "path": "/queryCDR",
+   "method": "GET",
+   "summary": "queryCDR",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "cdrType",
+     "in": "query",
+     "required": false,
+     "description": "2:Data,3:Voice&SMS"
+    },
+    {
+     "name": "fromDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "toDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false,
+     "description": "Default value 1."
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false,
+     "description": "Default value 20"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryCreditCardInfo",
+   "path": "/queryCreditCardInfo",
+   "method": "GET",
+   "summary": "queryCreditCardInfo Copy",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "includeAll",
+     "in": "query",
+     "required": true,
+     "description": "'Y' would return all billing account's credit card information under the customer."
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryCreditLimit",
+   "path": "/queryCreditLimit",
+   "method": "GET",
+   "summary": "queryCreditLimit",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false,
+     "description": "return billing account credit and all individual subscriber's credit limit"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryCustInfo",
+   "path": "/queryCustInfo",
+   "method": "GET",
+   "summary": "queryCustInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "securityType",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "securityId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "email",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryCustProfileConfig",
+   "path": "/queryCustProfileConfig",
+   "method": "GET",
+   "summary": "queryCustProfileConfig",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custType",
+     "in": "query",
+     "required": true,
+     "description": "A: Individual customer, C: Corporate customer"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryIdentityDetail",
+   "path": "/queryIdentityDetail",
+   "method": "GET",
+   "summary": "queryIdentityDetail",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "identityId",
+     "in": "query",
+     "required": true,
+     "description": "ATTR_CODE = \"EXP_CUST_IDENTITY_ID\""
+    },
+    {
+     "name": "identityType",
+     "in": "query",
+     "required": true,
+     "description": "ATTR_CODE = \"EXP_CUST_IDENTITY_TYPE\" OKU only right now"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "01JEX4VQBPM8AH1CQ7HCWJB3NT"
+   ],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryImeiStatus",
+   "path": "/queryImeiStatus",
+   "method": "GET",
+   "summary": "queryImeiStatus",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "imei",
+     "in": "query",
+     "required": true,
+     "description": "\"123456789012345,123456789012346\""
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryInstallationAddress",
+   "path": "/queryInstallationAddress",
+   "method": "GET",
+   "summary": "queryInstallationAddress",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "subsId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryInvoiceDetail",
+   "path": "/queryInvoiceDetail",
+   "method": "GET",
+   "summary": "queryInvoiceDetail",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "fromDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "toDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryInvoiceList",
+   "path": "/queryInvoiceList",
+   "method": "GET",
+   "summary": "queryInvoiceList",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "fromDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "toDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryListOfSubs",
+   "path": "/queryListOfSubs",
+   "method": "GET",
+   "summary": "queryListOfSubs",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "securityType",
+     "in": "query",
+     "required": false,
+     "description": "CERT_TYPE.CERT_TYPE_CODE"
+    },
+    {
+     "name": "securityId",
+     "in": "query",
+     "required": false,
+     "description": "CERT.CERT_NBR"
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": false,
+     "description": "CUST.CUST_CODE "
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false,
+     "description": "subs.acc_nbr"
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false,
+     "description": "ACCT.ACCT_NBR"
+    },
+    {
+     "name": "terminatedIncluded",
+     "in": "query",
+     "required": false,
+     "description": "default N"
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false,
+     "description": "每页大小"
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false,
+     "description": "页码"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryMasterAttrConfig",
+   "path": "/queryMasterAttrConfig",
+   "method": "GET",
+   "summary": "queryMasterAttrConfig",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "attrCode",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryMasterOrderReason",
+   "path": "/queryMasterOrderReason",
+   "method": "GET",
+   "summary": "queryMasterOrderReason",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "subsEventId",
+     "in": "query",
+     "required": true,
+     "description": "66: Change SIM Card,32: Change Msisdn, 46: Termination"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryMyYesAppPageInfo",
+   "path": "/queryMyYesAppPageInfo",
+   "method": "GET",
+   "summary": "queryMyYesAppPageInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryNotificationHis",
+   "path": "/queryNotificationHis",
+   "method": "GET",
+   "summary": "sjs",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "fromDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "toDate",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryOfferByCategory",
+   "path": "/queryOfferByCategory",
+   "method": "GET",
+   "summary": "queryOfferByCategory--bak0311",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false,
+     "description": "Category Code"
+    },
+    {
+     "name": "offerCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false,
+     "description": "Requested Page Size"
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false,
+     "description": "Requested Page"
+    },
+    {
+     "name": "agreementPlanCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "goodsPartNo",
+     "in": "query",
+     "required": false,
+     "description": "Search agreement plan based on SKU: ['100001','100002']"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryOfferCategory",
+   "path": "/queryOfferCategory",
+   "method": "GET",
+   "summary": "queryOfferCategory",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "categoryType",
+     "in": "query",
+     "required": false,
+     "description": "subscription plan category, price plan category, related product category, bundle category, goods category"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryPassword",
+   "path": "/queryPassword",
+   "method": "GET",
+   "summary": "queryPassword",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custEmail",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryPaymentHis",
+   "path": "/queryPaymentHis",
+   "method": "GET",
+   "summary": "queryPaymentHis",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "fromDate",
+     "in": "query",
+     "required": false,
+     "description": "Default today date minus 1 calendar month."
+    },
+    {
+     "name": "toDate",
+     "in": "query",
+     "required": false,
+     "description": "Default today date."
+    },
+    {
+     "name": "pageIndex",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "pageSize",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryPaymentMethodInfo",
+   "path": "/queryPaymentMethodInfo",
+   "method": "GET",
+   "summary": "queryPaymentMethodInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryPcfSessionInfo",
+   "path": "/queryPcfSessionInfo",
+   "method": "GET",
+   "summary": "queryPcfSessionInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "imsi",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "framedIpAddress",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "framedIpv6Prefix",
+     "in": "query",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryPlanConversionETCdiscount",
+   "path": "/queryPlanConversionETCdiscount",
+   "method": "GET",
+   "summary": "queryPlanConversionETCdiscount",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "paidFlag",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "conversionType",
+     "in": "query",
+     "required": false,
+     "description": "Indicate which kind of operation will be performed on the filter target plan. 1: Brand Shift 2: Shift to Postpaid 3: Shift to Prepaid 4: Change Main Product 5: Change Agreement"
+    },
+    {
+     "name": "categoryCode",
+     "in": "query",
+     "required": false,
+     "description": "agreement category code"
+    },
+    {
+     "name": "agreementGroupCode",
+     "in": "query",
+     "required": false,
+     "description": "Defined agreement group code to filter the agreement plans."
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryRemainingCampaignRebate",
+   "path": "/queryRemainingCampaignRebate",
+   "method": "GET",
+   "summary": "queryRemainingCampaignRebate",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryServiceDetailsForCustomer",
+   "path": "/queryServiceDetailsForCustomer",
+   "method": "GET",
+   "summary": "queryServiceDetailsForCustomer",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "securityType",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "securityId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "custCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /querySubsGoodsInfo",
+   "path": "/querySubsGoodsInfo",
+   "method": "GET",
+   "summary": "querySubsGoodsInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /querySubsInfo",
+   "path": "/querySubsInfo",
+   "method": "GET",
+   "summary": "querySubsInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false,
+     "description": "subs.acc_nbr"
+    },
+    {
+     "name": "isTerminated",
+     "in": "query",
+     "required": false,
+     "description": "When 'Y' is given, it would return the last subscriber who is using this msisdn no matter terminated or not."
+    },
+    {
+     "name": "subsId",
+     "in": "query",
+     "required": false,
+     "description": "subs.subs_id"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /querySubscribedIP",
+   "path": "/querySubscribedIP",
+   "method": "GET",
+   "summary": "querySubscribedIP",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /queryUsedInventory",
+   "path": "/queryUsedInventory",
+   "method": "GET",
+   "summary": "queryUsedInventory",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false,
+     "description": "The msisdn of subscriber"
+    },
+    {
+     "name": "simICCID",
+     "in": "query",
+     "required": false,
+     "description": "The sim iccid used by subscriber"
+    },
+    {
+     "name": "imsi",
+     "in": "query",
+     "required": false,
+     "description": "The imsi of the subscriber's sim"
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /queryVoucherCardInfo",
+   "path": "/queryVoucherCardInfo",
+   "method": "POST",
+   "summary": "queryVoucherCardInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "voucherNbr",
+    "voucherPIN"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /recycleMsisdn",
+   "path": "/recycleMsisdn",
+   "method": "POST",
+   "summary": "recycleMsisdn",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /redeemVoucher",
+   "path": "/redeemVoucher",
+   "method": "POST",
+   "summary": "redeemVoucher",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId",
+    "voucherPIN"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "voucherPIN"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /refreshLockCache",
+   "path": "/refreshLockCache",
+   "method": "GET",
+   "summary": "refreshLockCache",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "cacheName",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "methodName",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "params",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /reserveSimCard",
+   "path": "/reserveSimCard",
+   "method": "POST",
+   "summary": "reserveSimCard",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "simICCID"
+   ],
+   "body_properties": [
+    "requestId",
+    "simICCID"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /reserveVoucher",
+   "path": "/reserveVoucher",
+   "method": "POST",
+   "summary": "reserveVoucher",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId",
+    "voucherPIN"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "voucherPIN"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setAutoBilling",
+   "path": "/setAutoBilling",
+   "method": "POST",
+   "summary": "setAutoBilling",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "enableFlag",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "accountNumber",
+    "enableFlag"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setAutoReload",
+   "path": "/setAutoReload",
+   "method": "POST",
+   "summary": "setAutoReload",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "enableFlag",
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "enableFlag",
+    "autoReloadDetailDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setAutoRenewal",
+   "path": "/setAutoRenewal",
+   "method": "POST",
+   "summary": "setAutoRenewal",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "enableFlag",
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "enableFlag",
+    "renewalOfferCode",
+    "offerInstId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setMNPAccountStatus",
+   "path": "/setMNPAccountStatus",
+   "method": "POST",
+   "summary": "setMNPAccountStatus",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "msisdn",
+    "mnpAccountStatus",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "mnpAccountStatus",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setMNPMultiLineStatus",
+   "path": "/setMNPMultiLineStatus",
+   "method": "POST",
+   "summary": "setMNPMultiLineStatus",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [],
+   "body_required": [
+    "requestId",
+    "subsDtoList",
+    "mnpAccountStatus",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "subsDtoList",
+    "mnpAccountStatus",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setRoamingService",
+   "path": "/setRoamingService",
+   "method": "POST",
+   "summary": "setRoamingService",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "roamingServ",
+    "operationType",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "subSimICCID",
+    "operationType",
+    "roamingServ",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo",
+    "priceInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setStaticIP",
+   "path": "/setStaticIP",
+   "method": "POST",
+   "summary": "setStaticIP",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "operationType",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "operationType",
+    "ipAddress",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /setSupplementaryServ",
+   "path": "/setSupplementaryServ",
+   "method": "POST",
+   "summary": "setSupplementaryServ",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId",
+    "msisdn",
+    "offerOrderDtoList"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "offerOrderDtoList",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo",
+    "priceInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "GET /swagger",
+   "path": "/swagger",
+   "method": "GET",
+   "summary": "TestApi",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "read",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "msisdn",
+     "in": "query",
+     "required": false,
+     "description": "one of msisdn and accountNumber should be mandatory"
+    },
+    {
+     "name": "accountNumber",
+     "in": "query",
+     "required": false,
+     "description": "one of msisdn and accountNumber should be mandatory"
+    },
+    {
+     "name": "acctResCode",
+     "in": "query",
+     "required": false,
+     "description": "HOTSPOT_DATA,0"
+    },
+    {
+     "name": "unitTypeCode",
+     "in": "query",
+     "required": false,
+     "description": "Seconds,Bytes"
+    },
+    {
+     "name": "offerInstId",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "offerCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /transferBalance",
+   "path": "/transferBalance",
+   "method": "POST",
+   "summary": "transferBalance",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "requestId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "channelId",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "dealerBranchCode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "transOutMsisdn",
+     "in": "query",
+     "required": true,
+     "description": "Transferor MSISDN"
+    },
+    {
+     "name": "transInMsisdn",
+     "in": "query",
+     "required": true,
+     "description": "Transferee MSISDN"
+    },
+    {
+     "name": "amount",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /transferOwnership",
+   "path": "/transferOwnership",
+   "method": "POST",
+   "summary": "transferOwnership-0310",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "transfereeCustCode",
+    "channelId",
+    "transferorAcctNumber"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "transferorAcctNumber",
+    "transfereeCustCode",
+    "contractCarryForward",
+    "newBillingAcctInfo",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /transferSI",
+   "path": "/transferSI",
+   "method": "POST",
+   "summary": "transferSI",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId",
+    "msisdn"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "payerAcctNumber",
+    "newBillingAcctInfo",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /unreserveMsisdn",
+   "path": "/unreserveMsisdn",
+   "method": "POST",
+   "summary": "sjs",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /unsubscribeAddon",
+   "path": "/unsubscribeAddon",
+   "method": "POST",
+   "summary": "unsubscribeAddon",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "offerCode",
+    "offerInstId",
+    "benefitForfeitFlag",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /unsubscribeBundle",
+   "path": "/unsubscribeBundle",
+   "method": "POST",
+   "summary": "unsubscribeBundle",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "eligibleCheck",
+    "externalOrderNo",
+    "orderReasonCode",
+    "orderComments",
+    "paymentTxnDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateAccountInfo",
+   "path": "/updateAccountInfo",
+   "method": "POST",
+   "summary": "updateAccountInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "accountNumber",
+    "accountName",
+    "creditClass",
+    "isTaxExemption",
+    "billDeliveryMethod",
+    "billingAddressInfo",
+    "refundBankInfo",
+    "acctAttrDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateCreditCardInfo",
+   "path": "/updateCreditCardInfo",
+   "method": "POST",
+   "summary": "updateCreditCardInfo Copy",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "nameOnCard",
+    "cardNumber",
+    "cardType",
+    "token",
+    "isDelete",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "accountNumber",
+    "msisdn",
+    "nameOnCard",
+    "cardType",
+    "cardNumber",
+    "token",
+    "expiryDateMonth",
+    "expiryDateYear",
+    "isDelete"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateCreditLimit",
+   "path": "/updateCreditLimit",
+   "method": "POST",
+   "summary": "updateCreditLimit",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "usageLimit",
+    "operationType",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "operationType",
+    "msisdn",
+    "usageLimit",
+    "paymentTxnDtoList",
+    "orderComments",
+    "orderReasonCode",
+    "eligibleCheck",
+    "externalOrderNo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateCustAddress",
+   "path": "/updateCustAddress",
+   "method": "POST",
+   "summary": "updateCustAddress",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custAddressDtoList",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "msisdn",
+    "custAddressDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateCustProfile",
+   "path": "/updateCustProfile",
+   "method": "POST",
+   "summary": "updateCustProfile",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "custCode",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "custName",
+    "email",
+    "emailVerificationFlag",
+    "emailVerifiedDate",
+    "mobilePhone",
+    "homePhone",
+    "officePhone",
+    "securityInfo",
+    "securityIdVerificationFlag",
+    "securityIdVerifiedDate",
+    "individualProfileInfo",
+    "corporateProfileInfo",
+    "custAltContactDtoList",
+    "custAttrDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateDealerInfo",
+   "path": "/updateDealerInfo",
+   "method": "POST",
+   "summary": "updateDealerInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "requestId",
+    "channelId",
+    "operationType",
+    "dealerCode",
+    "dealerBranchDtoList"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "operationType",
+    "dealerCode",
+    "dealerName",
+    "dealerChannelId",
+    "dealerBranchDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateDeviceInfo",
+   "path": "/updateDeviceInfo",
+   "method": "POST",
+   "summary": "updateDeviceInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "goodsPartNo",
+    "goodsInfo",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "goodsPartNo",
+    "goodsInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateEInvoiceDetails",
+   "path": "/updateEInvoiceDetails",
+   "method": "POST",
+   "summary": "updateEInvoiceDetails",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "accountNumber",
+    "invoiceNumber",
+    "validationDate",
+    "digitalSignature",
+    "identifierNumber",
+    "link",
+    "status",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "accountNumber",
+    "invoiceNumber",
+    "validationDate",
+    "digitalSignature",
+    "identifierNumber",
+    "link",
+    "status",
+    "errorDesc"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateEsimStatus",
+   "path": "/updateEsimStatus",
+   "method": "POST",
+   "summary": "updateEsimStatus",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "eSIMstatus",
+    "simICCID",
+    "esimTimestamp",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "simICCID",
+    "eSIMstatus",
+    "esimTimestamp",
+    "eid",
+    "profileType",
+    "imei",
+    "tac"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateIdentity",
+   "path": "/updateIdentity",
+   "method": "POST",
+   "summary": "updateIdentity",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "identityType",
+    "identityId",
+    "custCode",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custCode",
+    "identityType",
+    "identityId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateImeiOperation",
+   "path": "/updateImeiOperation",
+   "method": "POST",
+   "summary": "updateImeiOperation",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "imeiOperationType",
+    "imei",
+    "reason",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "imei",
+    "imeiOperationType",
+    "imeiStatus",
+    "reason",
+    "initiatedBy"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateInstallationAddress",
+   "path": "/updateInstallationAddress",
+   "method": "POST",
+   "summary": "updateInstallationAddress",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "installationAddressInfo",
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "installationAddressInfo"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateLocation",
+   "path": "/updateLocation",
+   "method": "POST",
+   "summary": "UpdateLocation-SOAP",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Content-Type",
+     "in": "header",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateOrderRes",
+   "path": "/updateOrderRes",
+   "method": "POST",
+   "summary": "updateOrderRes",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "custOrderNo",
+    "orderResDtoList",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "custOrderNo",
+    "orderResDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updatePaymentMethodInfo",
+   "path": "/updatePaymentMethodInfo",
+   "method": "POST",
+   "summary": "updatePaymentMethodInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "paymentMethodDtoList",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "accountNumber",
+    "msisdn",
+    "paymentMethodDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updatePreferredLanguage",
+   "path": "/updatePreferredLanguage",
+   "method": "POST",
+   "summary": "updatePreferredLanguage",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "preferredLanguage",
+    "msisdn",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "preferredLanguage"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updatePreferredPayMethod",
+   "path": "/updatePreferredPayMethod",
+   "method": "POST",
+   "summary": "updatePreferredPayMethod",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "payMethodInstId",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "accountNumber",
+    "payMethodInstId"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updatePurchaseStatus",
+   "path": "/updatePurchaseStatus",
+   "method": "POST",
+   "summary": "爱奇艺 SOOKIA 回调接口",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "purchaseStatus",
+    "operation",
+    "requestId",
+    "errorCode",
+    "vasProvider"
+   ],
+   "body_properties": [
+    "purchaseStatus",
+    "operation",
+    "requestId",
+    "vasProvider",
+    "errorReason",
+    "errorCode"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /updateSubsGoodsInfo",
+   "path": "/updateSubsGoodsInfo",
+   "method": "POST",
+   "summary": "updateSubsGoodsInfo",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "subsGoodsDtoList",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "subsGoodsDtoList"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /vcRecharge",
+   "path": "/vcRecharge",
+   "method": "POST",
+   "summary": "vcRecharge",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [
+    "msisdn",
+    "voucherPIN",
+    "requestId",
+    "channelId"
+   ],
+   "body_properties": [
+    "requestId",
+    "channelId",
+    "dealerBranchCode",
+    "msisdn",
+    "voucherPIN",
+    "sourceSubsId",
+    "transactionId",
+    "transactionDesc"
+   ],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  },
+  {
+   "op_id": "POST /xpay/callback",
+   "path": "/xpay/callback",
+   "method": "POST",
+   "summary": "银行回调",
+   "tags": [],
+   "has_operation_id": false,
+   "auth_type": "env_token_header",
+   "auth_warning": "OpenAPI 示例 Authorization 为已失效字面量（401/20313）；实际用 env {{token}}（raw base64，无 Bearer 前缀）",
+   "access_mode": "write",
+   "preconditions": [],
+   "related_tables": [],
+   "v26_tc": "",
+   "notes": "",
+   "params": [
+    {
+     "name": "PaymentResponse",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "Authorization",
+     "in": "header",
+     "required": false
+    }
+   ],
+   "body_required": [],
+   "body_properties": [],
+   "source_files": [
+    "Default module.openapi.json"
+   ]
+  }
+ ]
+}

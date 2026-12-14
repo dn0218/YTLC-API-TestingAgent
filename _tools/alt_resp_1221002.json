@@ -1,0 +1,22 @@
+{
+  "res_code": "00000",
+  "res_message": "Operation success",
+  "result": {
+    "requestId": "TC011793023238352001",
+    "resultCode": "0",
+    "resultMsg": "Success",
+    "custOrderNo": "1221002",
+    "orderItemDtoList": [
+      {
+        "orderItemNo": "2026102601221648",
+        "msisdn": "0008324000256",
+        "isDummyMsisdn": "Y",
+        "isDummySim": "Y",
+        "simICCID": "2000000000005000490",
+        "extOrderItemNo": null
+      }
+    ],
+    "isEligible": "Y",
+    "priceInfo": null
+  }
+}

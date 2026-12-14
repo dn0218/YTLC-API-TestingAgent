@@ -1,0 +1,26 @@
+{
+  "scenario_id": "SCN-7193-02",
+  "title": "并发后状态一致性巡检（漏补充属性回归监控）",
+  "source": "[任务单 7193] 缺陷修复后的回归验证",
+  "target_api": "setAutoReload + queryAutoPaymentStatus",
+  "executor": "common.concurrent.verify_final_state / scenarios.run 内置 settle 轮询",
+  "env": "YTLC-TRUNK http://10.26.128.14:9097/api/transferRest",
+  "verify_params": {"autoType": "1", "note": "实测 autoType 必须为数字 1/2/3，传 RELOAD 报 1011"},
+  "envelope_note": "业务码在 body.result.resultCode（信封结构），字段断言用 biz. 前缀路径",
+  "design": "每次并发演练（SCN-7193-01）结束后，用带退避的终态轮询捕获『窗口期旧值』，同时给出最终一致性结论。TRUNK 实测异步落库延迟 0.3~2s+，settle 建议 4~5s、轮询 5 次 x1s。",
+  "checks": [
+    {"type": "field", "path": "biz.autoReloadInfo.autoReloadEnabled", "desc": "终态开关必须与最后一个被接受（resultCode=0）请求的 enableFlag 一致"},
+    {"type": "field_not_none", "path": "biz.autoReloadInfo.autoReloadDetailDtoList", "desc": "enabled=Y 时明细不得为空/缺失（核心断言：漏补充属性）；enabled=N 时应为 null"},
+    {"type": "detail_exists", "autoReloadType": "<最后一请求的 type>", "desc": "启用态下对应类型明细必须存在"},
+    {"type": "db", "sql": "SELECT * FROM <auto_reload 表> WHERE msisdn=:1", "desc": "DB 侧明细行数与 API 返回一致（表名需 DB 摸底确认；当前 TRUNK 探针未做 DB 侧核对）"}
+  ],
+  "known_transients": [
+    "1012 Auto-recharge is already in an enabled state - Y 请求撞上未落库旧态（R1 实测：N 后 3 个 Y 全被拒）",
+    "1013 Auto-recharge is currently not enabled - N/查 请求撞上未落库旧态",
+    "2034 same subscription event order not completed - 事件单冲突防护（同号串行化）",
+    "上述三类属异步窗口瞬态；若终态与最后被接受请求不一致，才是缺陷（漏补充属性/状态覆盖）"
+  ],
+  "retries": 5,
+  "backoff_s": 1.0,
+  "verdict": null
+}

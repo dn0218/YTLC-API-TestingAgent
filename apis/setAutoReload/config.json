@@ -1,0 +1,65 @@
+{
+  "api_name": "setAutoReload",
+  "endpoint": "/setAutoReload",
+  "method": "POST",
+  "summary": "修改自动充值属性（启用/关闭自动充值）",
+  "source": "Default module.openapi.json",
+  "business_key": "msisdn",
+  "idempotency_key": "requestId",
+  "request_schema": {
+    "type": "object",
+    "required": ["requestId", "channelId", "msisdn", "enableFlag"],
+    "properties": {
+      "requestId": {"type": "string"},
+      "channelId": {"type": "string"},
+      "dealerBranchCode": {"type": "string", "note": "一律省略，传任何值报 1003（黄金规则2）"},
+      "msisdn": {"type": "string"},
+      "enableFlag": {"type": "string", "enum": ["Y", "N"], "description": "Y:Enable, N:Disable"},
+      "autoReloadDetailDtoList": {
+        "type": "array",
+        "required_when": "enableFlag=Y 时必传（Mandatory when enabling）",
+        "items": {
+          "type": "object",
+          "required": ["autoReloadType"],
+          "properties": {
+            "autoReloadType": {"type": "string", "enum": ["1", "2", "3"], "description": "1:Low Balance, 2:Fix Date, 3:Before Expired"},
+            "reloadAmount": {"type": "string", "note": "金额，合法值需查 queryReloadList min/max"},
+            "lowBalanceThreshold": {"type": "string", "note": "type=1 时使用"},
+            "reloadDayofMonth": {"type": "string", "note": "type=2 时使用（1~28？范围未在 OpenAPI 写明 -> 人工确认）"},
+            "reloadDaysofExpire": {"type": "string", "note": "type=3 时使用（天数？范围未写明 -> 人工确认）"}
+          }
+        }
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": ["requestId", "resultCode", "resultMsg"],
+    "properties": {
+      "requestId": {"type": "string"},
+      "resultCode": {"type": "string"},
+      "resultMsg": {"type": "string"}
+    }
+  },
+  "known_traps": [
+    "【TRUNK 实测 9999】enableFlag=N 且完全不带明细 -> 服务端 NPE（ReloadServiceImpl.validateRequestParameters:439）resultCode=9999，状态不变",
+    "【TRUNK 实测等效全关】enableFlag=N 且 autoReloadDetailDtoList=[]（空数组）-> resultCode=0 Success，全关生效",
+    "【TRUNK 实测 1014】enableFlag=Y 传与当前不同 type -> 'The autoReloadType is different from the current type'，追加语义（type1 与 type2 共存被拒）",
+    "【TRUNK 实测 1016】type2 多条明细含相同 reloadDayofMonth -> 'Duplicate reloadDayofMonth settings found'；不同 day 可多条",
+    "【TRUNK 实测 1001】enableFlag=N + 明细缺金额/日期字段 -> 'Insufficient parameters'，选择性关闭需带全明细字段",
+    "【TRUNK 实测 1013】异步提交窗口内查询/关闭 -> 'Auto-recharge is currently not enabled'（上一次修改尚未落库）",
+    "【TRUNK 实测 2034】快速连发撞单 -> 'The subscriber has same subscription event order not completed'（事件单未完成的并发防护）",
+    "【TRUNK 实测】写操作落库异步，延迟 0.3~2s+，Success 后立即查询可能读到旧值；autoType 必须传数字 '1'（传 RELOAD 报 1011）",
+    "并发 1~2s 内 N->Y 多次提交会出现『漏补充属性』（任务单7193原始缺陷，TRUNK 环境复现窗口见 SCN-7193-01）",
+    "系统同一时间只支持一种 reload type（1014 进一步佐证：不同 type 无法追加共存）"
+  ],
+  "envelope_note": "TRUNK (10.26.128.14) 响应为信封结构 {res_code:'00000', result:{resultCode,...}}；HTTP 恒 200，业务码在 body.result.resultCode",
+  "env_trunk": {
+    "base_url": "http://10.26.128.14:9097/api/transferRest",
+    "verify_op": "queryAutoPaymentStatus",
+    "verify_params": {"autoType": "1"},
+    "test_msisdn": ["011480007902", "011480004222"],
+    "baseline_7902": {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "10", "reloadDayofMonth": "28"}]},
+    "baseline_4222": {"enableFlag": "Y", "autoReloadDetailDtoList": [{"autoReloadType": "2", "reloadAmount": "10", "reloadDayofMonth": "29"}]}
+  }
+}

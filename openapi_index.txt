@@ -1,0 +1,197 @@
+openapi: 3.1.0 | title: Default module | paths: 177
+---- ALL PATHS ----
+POST   /OfferChangeNotify                            | offerChangeNotify
+POST   /UpdateLocation                               | UpdateLocation
+POST   /activationOrder                              | activationOrder
+POST   /activeOrder                                  | activeOrder
+POST   /addPortInRequest                             | addPortInRequest
+POST   /adjustmentForPostpaid                        | adjustmentForPostpaid Copy
+POST   /adjustmentForPrepaid                         | adjustmentForPrepaid
+POST   /api/login                                    | Untitled Endpoint
+POST   /balanceLoan                                  | balanceLoan
+POST   /bank-api/basicAuth                           | 基础认证（返回固定长度的随机 Token）
+POST   /bank-api/createPaymentOrder                  | 创建支付订单
+POST   /bank-api/getEwalletList                      | 获取电子钱包列表
+POST   /bank-api/getFpxBankList                      | 获取 FPX 银行列表（含个人/企业分类）
+POST   /bank-api/getIpay88IPPInstallmentList         | 获取分期列表（未实现，返回空对象）
+POST   /bank-api/getPaymentStatus                    | 查询支付状态（随机返回 Approved/Declined/Pending）
+POST   /bank-api/recurring-payment                   | 托收扣款（结果由 recurringResult 配置控制）
+POST   /bank-api/xpay/payment/ws/v1/json/postPayment | FPX 自动跳转页面（返回完整 HTML）
+POST   /bcare/services/account/balance/available-more/list | 查询余额信息
+POST   /bcare/services/acct-manage/acct/update       | 修改账户资料
+POST   /bcare/services/bankpayment/update-pay-result | update-pay-result
+POST   /bcare/services/cust-manage/biz-activation-order | bizSimReplacementActivationOrderService
+POST   /bcare/services/cust-manage/biz-sim-replacement | 换卡
+GET    /bcare/services/cust/query-cust-for-busi      | 查询客户信息
+POST   /bcare/services/do-agreement-conversion       | do-agreement-conversion
+POST   /bcare/services/product/price/package/available/list | 查询订户可订购资费列表
+POST   /bcare/services/profile/acct/query-acct-detail | 查询账户详情
+POST   /bcare/services/profile/acct/query-list-of-acct | 查询账户列表
+GET    /bcare/services/qry-agreement                 | qry-agreement
+POST   /bcare/services/query/order-his/page          | 查询订单
+POST   /bcare/services/recharge/query-recharge-denomination-rule | 预付费订户查询可充值面额列表
+POST   /bcare/services/sim-manage/activation-user-order | doUserActivation
+GET    /bcare/services/sim-manage/query-sim-summary  | querySimSummary
+POST   /bcare/services/sim-manage/reactivation       | doReactivation
+POST   /bcare/services/subs/agreement/detail         | 查询合约详情
+POST   /bcare/services/subs/change/user-name         | 修改订户名称
+POST   /bcare/services/subs/package/delete           | packageDelete
+POST   /bcare/services/subs/package/order            | packageOrder
+POST   /bcare/services/subs/query-list-of-subs       | 订户列表查询
+POST   /bcare/services/subs/query-subs-detail        | 订户详情查询
+POST   /bcare/services/subs/sim-manage/query-sim-detail | querySubsSimDetail
+POST   /bcare/services/subs/sim-manage/query-sim-page | querySubsSimPage
+POST   /bcare/services/suspend                       | suspend
+GET    /bcare/services/unactivated-sim/detail        | queryUnactivatedSimDetail
+POST   /bcare/services/unactivated-sim/page          | queryUnactivatedSimPage
+POST   /billPayment                                  | billPayment
+POST   /cancelOrder                                  | cancelOrder
+POST   /changeHierarchyType                          | changeHierarchyType
+POST   /changeMsisdn                                 | changeMsisdn
+POST   /changePassword                               | changePassword
+POST   /changeSimCard                                | changeSimCard
+POST   /changeSubsType                               | changeSubsType
+POST   /changeSubscriberStatus                       | changeSubscriberStatus
+POST   /createCustomer                               | createCustomer Copy
+POST   /dealerMsisdnTransfer                         | dealerMsisdnTransfer
+POST   /dealerSimTransfer                            | dealerSimTransfer
+POST   /downloadHotbill                              | downloadHotbill
+POST   /downloadInvoice                              | downloadInvoice
+POST   /eligibleCheck                                | eligibleCheck
+POST   /epinOperation                                | EpinCardOperation
+POST   /genRebateSql                                 | genRebateSql
+POST   /generateAnnualStatement                      | generateAnnualStatement
+POST   /generateHotbill                              | generateHotbill
+POST   /generatePrepaidStatement                     | generatePrepaidStatement
+POST   /issuingVoucher                               | issuingVoucher
+POST   /multiLinePortOut                             | multiLinePortOut
+POST   /multiLineTermination                         | multiLineTermination_zq
+POST   /newBundlePlanCreation                        | newBundlePlanCreation
+POST   /newConnection                                | newConnection
+POST   /newPortInBundlePlanCreation                  | newPortInBundlePlanCreation
+POST   /newPortInConnection                          | newPortInConnection_zq
+POST   /newSimExtConnection                          | newSimExtConnection
+POST   /ocsService//adjustmentForPostpaid            | adjustmentForPostpaid_ZQ
+GET    /ocsService/queryAcctDto                      | queryAcctDto
+GET    /ocsService/queryCustDto                      | queryCustDto
+GET    /ocsService/querySubsDto                      | querySubsDto
+GET    /ocsService/querySubsIdByMsisdn               | querySubsIdByMsisdn
+POST   /paymentReverse                               | paymentReverse
+POST   /pet                                          | Add a new pet to the store
+PUT    /pet                                          | Update an existing pet
+GET    /pet/findByStatus                             | Finds Pets by status
+GET    /pet/{petId}                                  | Find pet by ID
+DELETE /pet/{petId}                                  | Deletes a pet
+POST   /portOutRequest                               | portOutRequest
+POST   /proformaBill                                 | proformaBill
+POST   /purchase-iqiyi-addon                         | 发送爱奇艺请求
+POST   /purchaseAddon                                | purchaseAddon(订购资费)
+GET    /queryAccountBalance                          | queryAccountBalance
+GET    /queryAccountInfo                             | queryAccountInfo
+GET    /queryAcctBookHis                             | queryAcctBookHis
+GET    /queryActivatedOffer                          | queryActivatedOffer
+GET    /queryAllMsisdnListForTest                    | queryAllMsisdnListForTest
+GET    /queryAutoPaymentStatus                       | queryAutoPaymentStatus
+GET    /queryAvailableAddon                          | queryAvailableAddon
+GET    /queryAvailableGoodsModel                     | queryAvailableGoodsModel
+GET    /queryAvailableIP                             | queryAvailableIP
+GET    /queryAvailableSim                            | queryAvailableSim
+GET    /queryAvailableSubsPlan                       | queryAvailableSubsPlan
+GET    /queryBill                                    | queryBill
+GET    /queryBundleByCategory                        | queryBundleByCategory
+GET    /queryBundlePlanForConversion                 | queryBundlePlanForConversion
+GET    /queryCDR                                     | queryCDR
+GET    /queryCreditCardInfo                          | queryCreditCardInfo Copy
+GET    /queryCreditLimit                             | queryCreditLimit
+GET    /queryCustInfo                                | queryCustInfo
+GET    /queryCustProfileConfig                       | queryCustProfileConfig
+GET    /queryEstimateETC                             | queryEstimateETC
+GET    /queryIdentityDetail                          | queryIdentityDetail
+GET    /queryImeiStatus                              | queryImeiStatus
+GET    /queryInstallationAddress                     | queryInstallationAddress
+GET    /queryInvoiceDetail                           | queryInvoiceDetail
+GET    /queryInvoiceList                             | queryInvoiceList
+GET    /queryListOfSubs                              | queryListOfSubs
+GET    /queryMasterAttrConfig                        | queryMasterAttrConfig
+GET    /queryMasterOrderReason                       | queryMasterOrderReason
+GET    /queryMsisdnList                              | queryMsisdnList
+GET    /queryMyYesAppPageInfo                        | queryMyYesAppPageInfo 
+GET    /queryNotificationHis                         | sjs
+GET    /queryOfferByCategory                         | queryOfferByCategory--bak0311
+GET    /queryOfferCategory                           | queryOfferCategory
+GET    /queryOrderHis                                | queryOrderHis
+GET    /queryPassword                                | queryPassword
+GET    /queryPaymentHis                              | queryPaymentHis
+GET    /queryPaymentMethodInfo                       | queryPaymentMethodInfo
+GET    /queryPcfSessionInfo                          | queryPcfSessionInfo
+GET    /queryPlanConversionETCdiscount               | queryPlanConversionETCdiscount
+GET    /queryReloadList                              | queryReloadList
+GET    /queryRemainingCampaignRebate                 | queryRemainingCampaignRebate
+GET    /queryServiceDetailsForCustomer               | queryServiceDetailsForCustomer
+GET    /querySubsGoodsInfo                           | querySubsGoodsInfo
+GET    /querySubsInfo                                | querySubsInfo
+GET    /querySubsPlanForConversion                   | querySubsPlanForConversion
+GET    /querySubscribedIP                            | querySubscribedIP
+GET    /queryUsedInventory                           | queryUsedInventory
+POST   /queryVoucherCardInfo                         | queryVoucherCardInfo
+POST   /recharge                                     | recharge Copy
+POST   /recycleMsisdn                                | recycleMsisdn
+POST   /redeemVoucher                                | redeemVoucher
+GET    /refreshLockCache                             | refreshLockCache
+POST   /reserveMsisdn                                | reserveMsisdn
+POST   /reserveSimCard                               | reserveSimCard
+POST   /reserveVoucher                               | reserveVoucher
+POST   /setAutoBilling                               | setAutoBilling
+POST   /setAutoReload                                | setAutoReload
+POST   /setAutoRenewal                               | setAutoRenewal
+POST   /setMNPAccountStatus                          | setMNPAccountStatus
+POST   /setMNPMultiLineStatus                        | setMNPMultiLineStatus
+POST   /setRoamingService                            | setRoamingService
+POST   /setStaticIP                                  | setStaticIP
+POST   /setSupplementaryServ                         | setSupplementaryServ
+POST   /subsPlanConversion                           | subsPlanConversion
+GET    /swagger                                      | TestApi
+POST   /termination                                  | termination
+POST   /transferBalance                              | transferBalance
+POST   /transferOwnership                            | transferOwnership-0310
+POST   /transferSI                                   | transferSI
+POST   /unreserveMsisdn                              | sjs
+POST   /unsubscribeAddon                             | unsubscribeAddon
+POST   /unsubscribeBundle                            | unsubscribeBundle
+POST   /updateAccountInfo                            | updateAccountInfo
+POST   /updateCreditCardInfo                         | updateCreditCardInfo Copy
+POST   /updateCreditLimit                            | updateCreditLimit
+POST   /updateCustAddress                            | updateCustAddress
+POST   /updateCustProfile                            | updateCustProfile
+POST   /updateDealerInfo                             | updateDealerInfo
+POST   /updateDeviceInfo                             | updateDeviceInfo
+POST   /updateEInvoiceDetails                        | updateEInvoiceDetails
+POST   /updateEsimStatus                             | updateEsimStatus
+POST   /updateIdentity                               | updateIdentity
+POST   /updateImeiOperation                          | updateImeiOperation
+POST   /updateInstallationAddress                    | updateInstallationAddress
+POST   /updateLocation                               | UpdateLocation-SOAP
+POST   /updateOrderRes                               | updateOrderRes
+POST   /updatePaymentMethodInfo                      | updatePaymentMethodInfo
+POST   /updatePreferredLanguage                      | updatePreferredLanguage
+POST   /updatePreferredPayMethod                     | updatePreferredPayMethod
+POST   /updatePurchaseStatus                         | 爱奇艺 SOOKIA 回调接口
+POST   /updateSubsGoodsInfo                          | updateSubsGoodsInfo
+POST   /vcRecharge                                   | vcRecharge
+POST   /xpay/callback                                | 银行回调
+
+---- TARGET MATCH ----
+HIT  newConnection POST  /newConnection
+HIT  subsPlanConversion POST  /subsPlanConversion
+HIT  changeSimCard POST  /changeSimCard
+HIT  changeMsisdn POST  /changeMsisdn
+HIT  termination POST  /termination
+HIT  termination POST  /multiLineTermination
+HIT  recharge POST  /recharge
+HIT  recharge POST  /vcRecharge
+HIT  recharge POST  /bcare/services/recharge/query-recharge-denomination-rule
+HIT  purchaseAddon POST  /purchaseAddon
+HIT  billPayment POST  /billPayment
+HIT  querySubsPlanForConversion GET   /querySubsPlanForConversion
+HIT  queryAvailableAddon GET   /queryAvailableAddon
+HIT  queryEstimateETC GET   /queryEstimateETC
