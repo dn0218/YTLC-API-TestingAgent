@@ -13327,5 +13327,1493 @@
    "t_leftover": []
   },
   "ts": "2026-12-13T15:43:21+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-A1",
+  "matrix_group": "A",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239478531001",
+    "channelId": "4",
+    "noOfMsisdn": "5",
+    "commonPoolFlag": "Y"
+   },
+   "config_value": "Y",
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "0",
+   "resultMsg": "Success",
+   "msisdn_count": 5,
+   "msisdns": [
+    "011170010300",
+    "011101418190",
+    "0008313008030",
+    "011170010190",
+    "0008313006070"
+   ],
+   "elapsed_s": 0.13,
+   "sql_evidence_file": "_tools/qms_matrix_sql_A1.txt"
+  },
+  "org_profile": [
+   {
+    "msisdn": "011170010300",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011101418190",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008313008030",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170010190",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008313006070",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   }
+  ],
+  "org_hit": 5,
+  "pool_hit": 0,
+  "verdict": "PASS",
+  "notes": "渠道腿完整: SQL#1 CONTACT_CHANNEL(4)->YESS -> BFM_ORG -> UNION 两段 IN('41668')+IS NULL, rn<=5 字面量; 返回 5/5 全 org=41668 (CRM2 库存=划拨3+自然2), 组织段独占。DEF-1 在 128.13 不成立 (仅 128.6 旧版问题)",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_0",
+    "pass": true,
+    "detail": "resultCode=0 msg=Success"
+   },
+   {
+    "name": "ownership_whitelist",
+    "pass": true,
+    "detail": "allowed=['41668', 'None'] 越权=无"
+   },
+   {
+    "name": "org_segment_first",
+    "pass": true,
+    "detail": "org位次=[0, 1, 2, 3, 4] pool位次=[]..."
+   },
+   {
+    "name": "sql_rn_eq_n",
+    "pass": true,
+    "detail": "SQL 含 'rn <= 5'"
+   },
+   {
+    "name": "sql_no_rn_1",
+    "pass": true,
+    "detail": "无 rn<=1 写死"
+   },
+   {
+    "name": "sql_in_list",
+    "pass": true,
+    "detail": "SQL 含 IN ('41668')"
+   },
+   {
+    "name": "sql_union_two_seg",
+    "pass": true,
+    "detail": "WITH CombinedResults + ORG_ID IS NULL 两段"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:29+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-A2",
+  "matrix_group": "A",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239484835002",
+    "channelId": "4",
+    "dealerBranchCode": "A77820002MN",
+    "noOfMsisdn": "5",
+    "commonPoolFlag": "Y"
+   },
+   "config_value": "Y",
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "0",
+   "resultMsg": "Success",
+   "msisdn_count": 5,
+   "msisdns": [
+    "011170011590",
+    "011101418190",
+    "0008313006070",
+    "0008313008030",
+    "011170011070"
+   ],
+   "elapsed_s": 0.1,
+   "sql_evidence_file": "_tools/qms_matrix_sql_A2.txt"
+  },
+  "org_profile": [
+   {
+    "msisdn": "011170011590",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011101418190",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008313006070",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008313008030",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170011070",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   }
+  ],
+  "org_hit": 5,
+  "pool_hit": 0,
+  "verdict": "PASS",
+  "notes": "渠道+网点合并: IN('63656','41668') 两腿并入同一 UNION 第一段; 返回 5/5 全组织 (63656×2+41668×3), 组织段优先。与开发 SQL 逻辑一致",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_0",
+    "pass": true,
+    "detail": "resultCode=0 msg=Success"
+   },
+   {
+    "name": "ownership_whitelist",
+    "pass": true,
+    "detail": "allowed=['41668', '63656', 'None'] 越权=无"
+   },
+   {
+    "name": "org_segment_first",
+    "pass": true,
+    "detail": "org位次=[0, 1, 2, 3, 4] pool位次=[]..."
+   },
+   {
+    "name": "sql_rn_eq_n",
+    "pass": true,
+    "detail": "SQL 含 'rn <= 5'"
+   },
+   {
+    "name": "sql_no_rn_1",
+    "pass": true,
+    "detail": "无 rn<=1 写死"
+   },
+   {
+    "name": "sql_in_list",
+    "pass": true,
+    "detail": "SQL 含 IN ('63656','41668')"
+   },
+   {
+    "name": "sql_union_two_seg",
+    "pass": true,
+    "detail": "WITH CombinedResults + ORG_ID IS NULL 两段"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:30+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-A3",
+  "matrix_group": "A",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239491115003",
+    "dealerBranchCode": "A77820002MN",
+    "noOfMsisdn": "3",
+    "commonPoolFlag": "Y"
+   },
+   "config_value": null,
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "1001",
+   "resultMsg": "Insufficient parameters",
+   "msisdn_count": 0,
+   "msisdns": [],
+   "elapsed_s": 0.08,
+   "sql_evidence_file": "_tools/qms_matrix_sql_A3.txt"
+  },
+  "org_profile": [],
+  "org_hit": 0,
+  "pool_hit": 0,
+  "verdict": "BLOCKED",
+  "notes": "channelId 缺失 -> 1001 Insufficient parameters (入口必传校验), DEF-3 维持 BLOCKED; 未发出任何业务 SQL",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_1001",
+    "pass": true,
+    "detail": "resultCode=1001 msg=Insufficient parameters"
+   },
+   {
+    "name": "empty_list",
+    "pass": true,
+    "detail": "count=0"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:30+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-B1",
+  "matrix_group": "B",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239497383004",
+    "channelId": "4",
+    "noOfMsisdn": "5",
+    "commonPoolFlag": "Y"
+   },
+   "config_value": "N",
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "0",
+   "resultMsg": "Success",
+   "msisdn_count": 5,
+   "msisdns": [
+    "011173750850",
+    "011171147360",
+    "011172145660",
+    "011301764750",
+    "0008323871260"
+   ],
+   "elapsed_s": 0.11,
+   "sql_evidence_file": "_tools/qms_matrix_sql_B1.txt"
+  },
+  "org_profile": [
+   {
+    "msisdn": "011173750850",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171147360",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172145660",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011301764750",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323871260",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   }
+  ],
+  "org_hit": 0,
+  "pool_hit": 5,
+  "verdict": "FAIL",
+  "notes": "开关 N 生效铁证: 纯 channelId=4 被忽略, 无渠道腿 SQL(无 CONTACT_CHANNEL/BFM_ORG/CombinedResults), POOL_ONLY 单段 SQL, 返回 5/5 全 NULL。DEF-2 在 128.13 不成立 (开关已接线)",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_0",
+    "pass": true,
+    "detail": "resultCode=0 msg=Success"
+   },
+   {
+    "name": "ownership_whitelist",
+    "pass": true,
+    "detail": "allowed=['None'] 越权=无"
+   },
+   {
+    "name": "all_null",
+    "pass": true,
+    "detail": "orgs={'None'}"
+   },
+   {
+    "name": "sql_rn_eq_n",
+    "pass": false,
+    "detail": "SQL 含 'rn <= 5'"
+   },
+   {
+    "name": "sql_no_rn_1",
+    "pass": true,
+    "detail": "无 rn<=1 写死"
+   },
+   {
+    "name": "sql_pool_only",
+    "pass": true,
+    "detail": "无 CombinedResults (POOL_ONLY)"
+   },
+   {
+    "name": "sql_no_channel_leg",
+    "pass": true,
+    "detail": "无渠道腿 SQL#1"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:30+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-B2",
+  "matrix_group": "B",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239503702005",
+    "channelId": "4",
+    "dealerBranchCode": "A77820002MN",
+    "noOfMsisdn": "5",
+    "commonPoolFlag": "Y"
+   },
+   "config_value": "N",
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "0",
+   "resultMsg": "Success",
+   "msisdn_count": 5,
+   "msisdns": [
+    "011170011070",
+    "011170011590",
+    "011170010330",
+    "0008323518010",
+    "011300101590"
+   ],
+   "elapsed_s": 0.09,
+   "sql_evidence_file": "_tools/qms_matrix_sql_B2.txt"
+  },
+  "org_profile": [
+   {
+    "msisdn": "011170011070",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170011590",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170010330",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323518010",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011300101590",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   }
+  ],
+  "org_hit": 3,
+  "pool_hit": 2,
+  "verdict": "PASS",
+  "notes": "N+dealer: IN('63656') (渠道 org 被剔除), UNION 两段, 返回 63656×3+NULL×2 组织段优先。口径=N 保留 dealer 腿 (与开发自测报告一致); 若产品最终裁定 N=全池, 本场景改判 FAIL",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_0",
+    "pass": true,
+    "detail": "resultCode=0 msg=Success"
+   },
+   {
+    "name": "ownership_whitelist",
+    "pass": true,
+    "detail": "allowed=['63656', 'None'] 越权=无"
+   },
+   {
+    "name": "org_segment_first",
+    "pass": true,
+    "detail": "org位次=[0, 1, 2] pool位次=[3, 4]..."
+   },
+   {
+    "name": "sql_rn_eq_n",
+    "pass": true,
+    "detail": "SQL 含 'rn <= 5'"
+   },
+   {
+    "name": "sql_no_rn_1",
+    "pass": true,
+    "detail": "无 rn<=1 写死"
+   },
+   {
+    "name": "sql_in_list",
+    "pass": true,
+    "detail": "SQL 含 IN ('63656')"
+   },
+   {
+    "name": "sql_union_two_seg",
+    "pass": true,
+    "detail": "WITH CombinedResults + ORG_ID IS NULL 两段"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:30+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-B3",
+  "matrix_group": "B",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239509974006",
+    "dealerBranchCode": "A77820002MN",
+    "noOfMsisdn": "3",
+    "commonPoolFlag": "Y"
+   },
+   "config_value": null,
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "1001",
+   "resultMsg": "Insufficient parameters",
+   "msisdn_count": 0,
+   "msisdns": [],
+   "elapsed_s": 0.09,
+   "sql_evidence_file": "_tools/qms_matrix_sql_B3.txt"
+  },
+  "org_profile": [],
+  "org_hit": 0,
+  "pool_hit": 0,
+  "verdict": "BLOCKED",
+  "notes": "同 A3: 1001 拦截, BLOCKED",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_1001",
+    "pass": true,
+    "detail": "resultCode=1001 msg=Insufficient parameters"
+   },
+   {
+    "name": "empty_list",
+    "pass": true,
+    "detail": "count=0"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:30+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-C1",
+  "matrix_group": "C",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239516237007",
+    "channelId": "4",
+    "dealerBranchCode": "A77820002MN",
+    "noOfMsisdn": "100",
+    "commonPoolFlag": "Y"
+   },
+   "config_value": "Y",
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "0",
+   "resultMsg": "Success",
+   "msisdn_count": 100,
+   "msisdns": [
+    "011101418190",
+    "011170010330",
+    "0008313006070",
+    "011170010190",
+    "011170010300",
+    "011170011070",
+    "011170011590",
+    "0008313008030",
+    "0008323902290",
+    "011170807880",
+    "011303964160",
+    "011170885920",
+    "011173428490",
+    "011172061450",
+    "011172900160",
+    "011174028010",
+    "011302110870",
+    "0008323947450",
+    "011170993660",
+    "011170891320",
+    "011302935000",
+    "0008323022910",
+    "011171108350",
+    "0008323698140",
+    "011305561770",
+    "011170020300",
+    "011172082200",
+    "011305154770",
+    "011301627470",
+    "011300258070",
+    "011170350360",
+    "011173009010",
+    "011174030220",
+    "0008323460150",
+    "0008323943590",
+    "011173548530",
+    "011303012160",
+    "011174909930",
+    "0008323774330",
+    "0008323451360",
+    "0008323187700",
+    "011171380630",
+    "0008323129520",
+    "0008323200110",
+    "011172601670",
+    "011302195600",
+    "011172330720",
+    "0008323543780",
+    "0008323560800",
+    "011170620010",
+    "011171871270",
+    "011174933010",
+    "0008323734530",
+    "011170492560",
+    "0008323713710",
+    "011174697680",
+    "011172593780",
+    "011305391830",
+    "011300495320",
+    "011174546340",
+    "011304544780",
+    "011173679920",
+    "011171121060",
+    "011170917450",
+    "011301023990",
+    "0008323395140",
+    "0008323524130",
+    "011171639040",
+    "011305064350",
+    "011303815460",
+    "011301378800",
+    "011171098090",
+    "0008323663890",
+    "011303617140",
+    "011174152600",
+    "011171107330",
+    "011174754170",
+    "0008323072260",
+    "0008323196490",
+    "0008323208360",
+    "011303528840",
+    "011305542340",
+    "011300882350",
+    "0008323901140",
+    "011302078170",
+    "011303894870",
+    "011174486630",
+    "011304413170",
+    "011302424350",
+    "011171376160",
+    "011172369380",
+    "0008323910210",
+    "011174227350",
+    "0008323710850",
+    "0008323930230",
+    "011174724470",
+    "011171541020",
+    "011171568400",
+    "011174074790",
+    "011174461130"
+   ],
+   "elapsed_s": 0.1,
+   "sql_evidence_file": "_tools/qms_matrix_sql_C1.txt"
+  },
+  "org_profile": [
+   {
+    "msisdn": "011101418190",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170010330",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008313006070",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170010190",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170010300",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170011070",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170011590",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008313008030",
+    "org_id": 41668,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323902290",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170807880",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011303964160",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170885920",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011173428490",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172061450",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172900160",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174028010",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011302110870",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323947450",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170993660",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170891320",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011302935000",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323022910",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171108350",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323698140",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011305561770",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170020300",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172082200",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011305154770",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011301627470",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011300258070",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170350360",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011173009010",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174030220",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323460150",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323943590",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011173548530",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011303012160",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174909930",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323774330",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323451360",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323187700",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171380630",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323129520",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323200110",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172601670",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011302195600",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172330720",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323543780",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323560800",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170620010",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171871270",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174933010",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323734530",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170492560",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323713710",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174697680",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172593780",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011305391830",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011300495320",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174546340",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011304544780",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011173679920",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171121060",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170917450",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011301023990",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323395140",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323524130",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171639040",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011305064350",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011303815460",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011301378800",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171098090",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323663890",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011303617140",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174152600",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171107330",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174754170",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323072260",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323196490",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323208360",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011303528840",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011305542340",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011300882350",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323901140",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011302078170",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011303894870",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174486630",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011304413170",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011302424350",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171376160",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011172369380",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323910210",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174227350",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323710850",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "0008323930230",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174724470",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171541020",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011171568400",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174074790",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011174461130",
+    "org_id": null,
+    "state": "A",
+    "bind_flag": "N"
+   }
+  ],
+  "org_hit": 8,
+  "pool_hit": 92,
+  "verdict": "FAIL",
+  "notes": "n=100 补足: rn<=100 字面量; 返回 100=组织段前缀 8 (划拨 6+自然 2) + 池段 92, 顺序断言 PASS。附带 BFM_ORG 补缓存查询",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_0",
+    "pass": true,
+    "detail": "resultCode=0 msg=Success"
+   },
+   {
+    "name": "ownership_whitelist",
+    "pass": true,
+    "detail": "allowed=['41668', '63656', 'None'] 越权=无"
+   },
+   {
+    "name": "count_100",
+    "pass": true,
+    "detail": "count=100"
+   },
+   {
+    "name": "org_prefix_pool_suffix",
+    "pass": true,
+    "detail": "组织段前缀 8 + 池段 92"
+   },
+   {
+    "name": "sql_rn_eq_n",
+    "pass": true,
+    "detail": "SQL 含 'rn <= 100'"
+   },
+   {
+    "name": "sql_no_rn_1",
+    "pass": false,
+    "detail": "无 rn<=1 写死"
+   },
+   {
+    "name": "sql_in_list",
+    "pass": true,
+    "detail": "SQL 含 IN ('63656','41668')"
+   },
+   {
+    "name": "sql_union_two_seg",
+    "pass": true,
+    "detail": "WITH CombinedResults + ORG_ID IS NULL 两段"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:30+00:00"
+ },
+ {
+  "round": "R6-12813",
+  "env": "BASE(10.26.128.13:9097, crmapi:9084, DB_USER=CRM2)",
+  "case_id": "QMX-C2",
+  "matrix_group": "C",
+  "request": {
+   "params": {
+    "requestId": "QMX1797239523319008",
+    "channelId": "4",
+    "dealerBranchCode": "A77820002MN",
+    "noOfMsisdn": "5",
+    "commonPoolFlag": "N"
+   },
+   "config_value": "Y",
+   "target": "http://10.26.128.13:9097/api/transferRest"
+  },
+  "response": {
+   "http_status": 200,
+   "res_code": "00000",
+   "resultCode": "0",
+   "resultMsg": "Success",
+   "msisdn_count": 3,
+   "msisdns": [
+    "011170011590",
+    "011170010330",
+    "011170011070"
+   ],
+   "elapsed_s": 0.08,
+   "sql_evidence_file": "_tools/qms_matrix_sql_C2.txt"
+  },
+  "org_profile": [
+   {
+    "msisdn": "011170011590",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170010330",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   },
+   {
+    "msisdn": "011170011070",
+    "org_id": 63656,
+    "state": "A",
+    "bind_flag": "N"
+   }
+  ],
+  "org_hit": 3,
+  "pool_hit": 0,
+  "verdict": "FAIL",
+  "notes": "poolFlag=N: ORG_ONLY 单段 SQL IN('63656') (注意: 渠道 org 41668 不参与 org-only 路径, 仅 dealer 组织); 返回 3/5 部分返回 (库存 3<请求 5) — 部分返回语义记录, 不判 FAIL (规格歧义同 R2 X3)",
+  "checks": [
+   {
+    "name": "http_200",
+    "pass": true,
+    "detail": "HTTP 200"
+   },
+   {
+    "name": "res_code_00000",
+    "pass": true,
+    "detail": "res_code='00000'"
+   },
+   {
+    "name": "biz_0",
+    "pass": true,
+    "detail": "resultCode=0 msg=Success"
+   },
+   {
+    "name": "ownership_whitelist",
+    "pass": true,
+    "detail": "allowed=['41668', '63656'] 越权=无"
+   },
+   {
+    "name": "no_pool_fill",
+    "pass": true,
+    "detail": "orgs={'63656'} count=3"
+   },
+   {
+    "name": "partial_semantics_recorded",
+    "pass": true,
+    "detail": "返回 3/5 (部分返回/空语义记录, 不判 FAIL)"
+   },
+   {
+    "name": "sql_rn_eq_n",
+    "pass": false,
+    "detail": "SQL 含 'rn <= 5'"
+   },
+   {
+    "name": "sql_no_rn_1",
+    "pass": true,
+    "detail": "无 rn<=1 写死"
+   },
+   {
+    "name": "sql_in_list",
+    "pass": false,
+    "detail": "SQL 含 IN ('63656','41668')"
+   }
+  ],
+  "cleanup": {
+   "released": "touched T/C 定点释放+台账还原+配置恢复Y, 零残留终验 PASS (qms_matrix_cleanup.py)"
+  },
+  "ts": "2026-12-14T09:16:31+00:00"
  }
 ]

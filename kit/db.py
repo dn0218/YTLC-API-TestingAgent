@@ -2,12 +2,15 @@
 """kit.db - Oracle CC DB base layer for YTLC BSS tests.
 
 Wraps `oracle_conn_kit.OracleClient` (which is FORBIDDEN to modify) and loads
-its connection parameters from the root `config_ocs.json` ("db" section).
+its connection parameters from the root `config_ocs.json` ("db" section);
+any ORACLE_* environment variables override the file key-by-key (C3:
+server deployments can run env-only, without config_ocs.json on disk).
 
 Usage:
     from kit.db import get_db, query, query_one, execute
 
     rows = query("SELECT 1 FROM DUAL")
+    #   (params from config_ocs.json, ORACLE_* env vars win if set)
     row  = query_one("SELECT iccid FROM sim_card WHERE iccid = :1", ["896..."])
     n    = execute("UPDATE t SET x = :1 WHERE id = :2", [v, tid])  # auto-commit
 """
@@ -32,15 +35,43 @@ _db = None
 _cfg = None
 
 
+def _env_overrides() -> dict:
+    """C3 env override bridge (governance #3: credentials live in process env).
+
+    Any of ORACLE_HOST / ORACLE_PORT / ORACLE_SERVICE / ORACLE_USER /
+    ORACLE_PASSWORD / ORACLE_SCHEMA set in the environment wins over the
+    config file value, key by key (partial override, not all-or-nothing).
+    Passwords may be plain or enc:v1: (decrypted inside OracleClient).
+
+    This lets a server run WITHOUT config_ocs.json on disk (env-only
+    deployment) while local dev keeps using the gitignored file.
+    """
+    out = {}
+    for suffix in ("HOST", "PORT", "SERVICE", "USER", "PASSWORD", "SCHEMA"):
+        val = os.environ.get(f"ORACLE_{suffix}")
+        if val:                       # empty string = not set (env.example semantics)
+            key = "service_name" if suffix == "SERVICE" else suffix.lower()
+            out[key] = val
+    return out
+
+
 def _load_config() -> dict:
     """Load the 'db' section from config_ocs.json (plain + enc:v1: passwords
-    are both handled inside OracleClient)."""
+    are both handled inside OracleClient), then apply ORACLE_* env overrides.
+
+    File missing entirely + env vars present → env-only config (C3 server
+    posture: credentials centralised in the server env file).
+    """
     global _cfg
     if _cfg is None:
-        with open(CONFIG_PATH, encoding="utf-8") as f:
-            data = json.load(f)
-        section = data.get("db", data)
+        if os.path.exists(CONFIG_PATH):
+            with open(CONFIG_PATH, encoding="utf-8") as f:
+                data = json.load(f)
+            section = dict(data.get("db", data))
+        else:
+            section = {}
         section.setdefault("schema", "CC")
+        section.update(_env_overrides())
         _cfg = section
     return _cfg
 

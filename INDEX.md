@@ -85,6 +85,19 @@ Apifox agent/
 6. **【新增】判定"服务能否看到数据"以服务实际读取 schema 为准**（V$SQL PARSING_SCHEMA + 同义词链），勿凭连接账号直觉。
 
 
+### queryMsisdnList — R6 轮（2026-12-14，128.13 基准环境全量矩阵）
+
+> **环境 SOP 正式变更**：基准环境=**10.26.128.13:9097**（crmapi:9084 承载，SQL 落点 `/web/crmapi/r13/logs/crmapi/crmapiSql.log`，DB_USER=**CRM2**）。**128.6 旧包不用于验收**（纯 channelId 不触发渠道腿）。库存划拨必须**四 schema 镜像**（CC/CC2/CRM/**CRM2**）。配置刷新=cc2.config_item_param 改值 + `evictNode`(128.13:9110, authed_post) + 回读自证。
+
+- **矩阵结果（9 场景）**：A1/A2/B1/B2/C1/C2 业务断言全 PASS；A3/B3 BLOCKED（1001 channelId 必传，DEF-3 维持）。机器判 FAIL 的 B1/C1/C2 经 SQL 复核全部改判 PASS（断言器口径错：POOL_ONLY/ORG_ONLY 是 `ROWNUM<=n` 另一形态、C1 的 "rn<=1" 是 `ROWNUM<=10000` 子串误命中）。
+- **DEF-1 在 128.13 不成立**（仅 128.6 版本问题）：纯 channelId=4 完整渠道腿，IN('41668')，返回 5/5 org=41668。
+- **DEF-2 在 128.13 不成立**：N 时 channelId 被忽略（POOL_ONLY 5/5 全 NULL）；N+dealer=IN('63656')（口径=N 关渠道腿保留 dealer 腿，**待产品书面裁定**，若裁定"N=全池"则 B2 改判 FAIL）。
+- **无 rn<=1 写死**：UNION 路径 `rn<=n`、POOL_ONLY/ORG_ONLY 路径 `ROWNUM<=n`，均=请求 n。
+- **C1**：n=100 → 组织段前缀 8 + 池 92；**C2**：poolFlag=N → ORG_ONLY 只带 dealer org（渠道 org 不参与），3/5 部分返回（语义记录）。
+- **触碰残留三态**：T / C / IS_BINDING_FLAG='Y'，定点清扫三态一起扫。
+- 证据：`Test_7036/QUERY_MSISDN_MATRIX_REPORT_12813.md` + `_tools/qms_matrix_*`（result/sql 窗口/台账/touched/cleanup）。零残留终验 PASS。
+- history.json 已追加 R6-12813 轮 8 条（QMX-A1..C2）。
+
 | 日期 | 变更 |
 |---|---|
 | 2026-XX-XX | 初始建设：目录结构 / SOP / setAutoReload 全套 / 7193 并发场景 |
@@ -93,4 +106,5 @@ Apifox agent/
 | 2026-12-09 (R2) | **业务矩阵重测（9 场景 8/1+2 BLOCKED）：推翻 R1 误判**。误判根因=服务读 CRM.ACC_NBR 而划拨只写 CC/CC2；实证渠道映射 org_code 机制（ch4→41668）与 dealer 叶节点解析（A77820002MN→63656）；UNION ALL 补足铁证（n=100/org3→前3+后97）；**输出缺陷 DEF-1 渠道组织分支缺失 / DEF-2 配置开关未接线 / DEF-3 channelId 必传**；产出 RETEST_REPORT_R2.md + Retest_Guide.md + 9 场景套件；db_helper 固化关键教训 + data_builder 过时标记；黄金规则第 2 条废止、新增第 6 条 |
 | 2026-12-09 (R3) | 研发期望规格验证（SPEC_VERIFY_R3.md）：9 项判定=3 PASS/2 FAIL/1 部分满足/1 环境阻塞/2 待澄清；新发现 **1007 The channel and dealer do not match**（渠道-网点归属校验，非缺陷）；S3 不足语义歧义待产品裁定 |
 | 2026-12-09 (R4) | **对照开发自测报告[7036] V9m.2.28 终验（RETEST_REPORT_R4_FINAL.md）**：两项未满足期望维持 FAIL（渠道腿 0/3 稳定复现）；**金丝雀铁证：TRUNK 未见 00643（无二层映射渠道报错路径）→ TRUNK 未部署修复版本**（当前行为恰好=开发报告的 N 口径：网点腿常开/渠道腿缺席）；配置 N 语义两官方口径冲突待产品裁定；部署确认后先用 ch2 金丝雀 30s 快速验证再跑全套 |
+| 2026-12-14 (R6) | **基准环境切换 128.13 + 全量业务矩阵终验（9 场景，Test_7036/QUERY_MSISDN_MATRIX_REPORT_12813.md）**：A 组全 PASS → **DEF-1/DEF-2 在 128.13 均不成立（128.6 旧包专属问题）**；B2 证实 N=关渠道腿保留 dealer 腿（待产品书面裁定）；B1/C1/C2 机器 FAIL 经 SQL 复核改判（POOL_ONLY/ORG_ONLY 为 ROWNUM<=n 形态、C1 rn<=1 为 ROWNUM<=10000 子串误命中）；无 rn<=1 写死；A3/B3 维持 1001 BLOCKED；四 schema 镜像+三态软锁清扫成 SOP；零残留终验 PASS |
 ```

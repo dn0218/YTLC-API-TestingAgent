@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""端到端联调脚本: 通过 mcpo HTTP 调用全部 8 个 Tool（可见性/只读/拦截/写预览）。"""
+"""端到端联调脚本: 通过 mcpo HTTP 调用全部 9 个 Tool（可见性/只读/拦截/写预览）。
+C1 后: 8→9 Tool（新增只读 kb_search）。"""
 import argparse
 import json
 import sys
@@ -75,16 +76,16 @@ def main():
     check("openapi.json exported", st == 200, f"{len(tool_paths)} paths")
     results["openapi_paths"] = tool_paths
 
-    # ---------- 1. Tool 可见性: 8 个 ----------
+    # ---------- 1. Tool 可见性: 9 个 (C1: +kb_search) ----------
     expected = {"db_schema_discover", "db_query", "openapi_lookup", "crm_auth",
-                "bss_api_read", "config_toggle_evict", "stock_mirror_ops",
-                "baseline_restore"}
+                "bss_api_read", "kb_search", "config_toggle_evict",
+                "stock_mirror_ops", "baseline_restore"}
     found = set()
     for p in tool_paths:
         seg = p.strip("/").split("/")
         if len(seg) == 1:
             found.add(seg[0])
-    check("8 tools visible", found == expected,
+    check("9 tools visible", found == expected,
           f"found={sorted(found)} expected={sorted(expected)}")
     results["tools_visible"] = sorted(found)
 
@@ -106,11 +107,14 @@ def main():
           json.dumps(r)[:150] if not r.get("ok") else "ok")
 
     # crm_auth get_token (real login)
-    # crm_auth 无凭据时的治理口径: 显式失败(ok=false)但不崩溃、无凭据泄漏
+    # crm_auth 治理口径双合规: 有凭据→ok=true 且 token 掩码回显;
+    # 无凭据→ok=false 显式失败但不崩溃、无凭据泄漏。两分支都算 PASS。
     st, r = call("/crm_auth", {"action": "get_token"})
-    no_leak = st == 200 and r.get("ok") is False and "password" not in \
-        json.dumps(r).lower()
-    check("crm_auth no-credential -> governed error (no crash/leak)", no_leak,
+    blob = json.dumps(r).lower()
+    governed = st == 200 and (
+        (r.get("ok") is True and "token_masked" in json.dumps(r.get("data", {})))
+        or (r.get("ok") is False and "password" not in blob))
+    check("crm_auth governed (masked token or explicit error)", governed,
           json.dumps(r)[:150])
     results["crm_auth"] = r
 
@@ -121,6 +125,14 @@ def main():
     check("bss_api_read TRUNK ok", st == 200 and r.get("ok") is True,
           json.dumps(r)[:150] if not r.get("ok") else "ok")
     results["bss_api_read"] = r
+
+    # kb_search (C1: RAG 通道; 引用格式 文件#L起-止)
+    st, r = call("/kb_search", {"query": "dealerBranchCode 冲突 废止",
+                                 "domain": "rules", "top": 3})
+    kbs_ok = st == 200 and r.get("ok") is True and \
+        "#L" in json.dumps(r.get("data", {}).get("results", ""))
+    check("kb_search ok (file#L citation)", kbs_ok, json.dumps(r)[:150])
+    results["kb_search"] = r
 
     # ---------- 3. 10.25.x.x 拦截 ----------
     # 3a: params 值带商用 host

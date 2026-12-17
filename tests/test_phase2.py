@@ -3,6 +3,7 @@
 
 覆盖:
   A. 知识库检索（引用、过滤、幽灵路径改写、片段去重）
+  A2. MCP kb_search Tool（C1 LEDGER-C1-KB-SEARCH-TOOL: 引用格式/过滤/去重改写/缓存复用/注册注解）
   B. 凭证脱敏（redact_obj：键/裸 token/内嵌 kv；配置文件无明文断言）
   C. MCP 只读工具（openapi_lookup 真调用；db_query DML 拦截/伪装拦截；
      bss_api_read 写接口拒绝；环境白名单拒绝）
@@ -14,6 +15,8 @@
     pytest tests/test_phase2.py -v          # 离线全部可跑
     pytest tests/test_phase2.py -v -m live  # 追加在线冒烟（需内网）
 """
+# NOTE (C1 幂等注记): A2 组为 LEDGER-C1-KB-SEARCH-TOOL 交付测试（幂等键
+# C1.kb_search.v1）。重复执行 C1 时若本组存在且全绿, 不再追加同名用例。
 import json
 import os
 import sys
@@ -63,6 +66,105 @@ def test_kb_search_filters():
                        capture_output=True, timeout=60)
     data = json.loads(r.stdout.decode("utf-8", errors="replace"))
     assert data["results"], "domain/schema 过滤应有命中"
+
+
+# ====================================================== A2. MCP kb_search Tool
+# C1 (LEDGER-C1-KB-SEARCH-TOOL / 幂等键 C1.kb_search.v1) 交付测试:
+# 第 9 个只读 Tool, 复用 kb/search.py 原函数, 带进程内索引缓存。
+def _kb(mcp, **kw):
+    import asyncio
+    res = asyncio.run(mcp.server.call_tool("kb_search", kw))
+    return _payload(res)
+
+
+def test_kb_search_tool_registered_readonly(mcp):
+    """C1: 工具已注册且只读注解正确（第 9 个 Tool, 不动既有 8 个）。"""
+    import asyncio
+    tools = asyncio.run(mcp.server.list_tools())
+    names = {t.name for t in tools}
+    assert "kb_search" in names, "kb_search 未注册"
+    ann = {t.name: t.annotations for t in tools}
+    assert ann["kb_search"].read_only_hint is True
+    assert ann["kb_search"].destructive_hint is not True   # None=未标记(与既有只读组一致)
+    # 既有 8 工具原样在册
+    assert {"db_schema_discover", "db_query", "openapi_lookup", "crm_auth",
+            "bss_api_read", "config_toggle_evict", "stock_mirror_ops",
+            "baseline_restore"} <= names
+
+
+def test_kb_search_tool_citation_format(mcp):
+    """C1 断言类 1 — 引用格式: source 必须是 文件#L起-止, 冲突裁决可检得。"""
+    pl = _kb(mcp, query="dealerBranchCode 冲突 废止", top=3)
+    assert pl["ok"], pl.get("error")
+    assert pl["data"]["hits"] >= 1, "检索应命中"
+    top = pl["data"]["results"][0]
+    assert "conflict_register" in top["source"], f"裁决文件应排第一: {top['source']}"
+    import re as _re
+    assert _re.search(r"#L\d+-\d+$", top["source"]), \
+        f"引用必须带行号区间: {top['source']}"
+    assert top["snippet"], "片段非空"
+
+
+def test_kb_search_tool_domain_schema_filter(mcp):
+    """C1 断言类 2 — 过滤: domain/schema 生效, 未知 domain 显式零命中。"""
+    # domain+schema 组合应有命中（全命中面收敛到 db-schema 层）
+    pl = _kb(mcp, query="ACC_NBR", domain="db-schema", schema="CRM", top=5)
+    assert pl["ok"] and pl["data"]["hits"] >= 1, "db-schema/CRM 过滤应有命中"
+    for r in pl["data"]["results"]:
+        assert r["meta"].get("domain") == "db-schema" or \
+            "schema" in r["source"], r["source"]
+    # 对照: 过滤使命中面收窄（无过滤命中更多）
+    pl_all = _kb(mcp, query="ACC_NBR", top=20)
+    assert pl_all["data"]["hits"] > pl["data"]["hits"]
+    # 未知 domain → 零命中（过滤真实生效而非被忽略）
+    pl_none = _kb(mcp, query="ACC_NBR", domain="no-such-domain", top=5)
+    assert pl_none["ok"] and pl_none["data"]["hits"] == 0, "未知 domain 应零命中"
+
+
+def test_kb_search_tool_dedupe_and_ghost_rewrite(mcp):
+    """C1 断言类 3 — 去重 + 幽灵路径改写:
+    1) 8 份 kb/apis/*.md 有一段逐字相同的 Authorization 参数表 →
+       命中片段唯一(去重), sources 各文件最多出现一次;
+    2) 幽灵路径查询的输出片段中 v27_retest_7193 必须被改写为 Test_7193。"""
+    # 1) 同内容去重: 该重复片段可由 Authorization 关键词直接命中
+    pl = _kb(mcp, query="Authorization header required 参数表", top=20)
+    assert pl["ok"]
+    hits = pl["data"]["results"]
+    assert hits, "Authorization 通用参数表应可命中"
+    bodies = [r["snippet"] for r in hits]
+    norm = [" ".join(b.split()) for b in bodies]
+    assert len(norm) == len(set(norm)), "同内容片段未去重(出现重复 snippet)"
+
+    # 2) 幽灵路径改写: 命中语料提及该裁决的片段, 输出不得残留幽灵字面量
+    plg = _kb(mcp, query="幽灵路径 v27_retest_7193 evidence", top=5)
+    assert plg["ok"] and plg["data"]["hits"] >= 1, "幽灵路径裁决块应可命中"
+    blob = json.dumps(plg["data"]["results"], ensure_ascii=False)
+    assert "v27_retest_7193" not in blob, "输出残留幽灵路径(应改写为 Test_7193)"
+    assert "Test_7193" in blob, "改写后的 Test_7193 未出现"
+
+
+def test_kb_search_tool_index_cache_reuse(mcp, monkeypatch):
+    """C1: 进程内缓存生效 —— 第二次调用不再重建索引(load_corpus 只跑一次)。"""
+    import kb.search as kbs
+    calls = {"n": 0}
+    real = kbs.load_corpus
+
+    def counting():
+        calls["n"] += 1
+        return real()
+
+    monkeypatch.setattr(kbs, "load_corpus", counting)
+    mcp._KB_INDEX_CACHE = None          # 复位缓存(不覆盖已有工具定义)
+    try:
+        pl1 = _kb(mcp, query="ACC_NBR", top=3)
+        assert pl1["ok"]
+        assert calls["n"] == 1, "首次调用应建索引"
+        pl2 = _kb(mcp, query="queryMsisdnList", top=3)
+        assert pl2["ok"]
+        assert calls["n"] == 1, f"第二次调用应复用缓存(重建了 {calls['n'] - 1} 次)"
+    finally:
+        monkeypatch.setattr(kbs, "load_corpus", real)
+        mcp._KB_INDEX_CACHE = None      # 还原现场, 不留注入痕迹
 
 
 # ================================================================ B. 脱敏
@@ -178,7 +280,7 @@ def test_tool_annotations(mcp):
     tools = asyncio.run(mcp.server.list_tools())
     ann = {t.name: t.annotations for t in tools}
     for name in ("db_schema_discover", "db_query", "openapi_lookup",
-                 "crm_auth", "bss_api_read"):
+                 "crm_auth", "bss_api_read", "kb_search"):
         assert ann[name].read_only_hint is True, name
     for name in ("config_toggle_evict", "stock_mirror_ops",
                  "baseline_restore"):

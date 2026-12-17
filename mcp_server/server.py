@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Apifox agent MCP Server — Phase 2 八个原子 Tool（Phase 3 治理落地版）。
+"""Apifox agent MCP Server — 9 个原子 Tool（Phase 3 治理落地版 + C1 kb_search）。
 
 运行（治理决策 #6: 固定 stdio）:
     python -m mcp_server.server            # stdio (Claude/Cline/OpenWebUI MCP 接入)
 
 原则:
-- 只读 5 Tool: annotations=ToolAnnotations(readOnlyHint=True)
+- 只读 6 Tool: annotations=ToolAnnotations(readOnlyHint=True)
+  （C1 新增 kb_search: 复用 kb/search.py 检索，带 文件#L起-止 引用）
 - 写 3 Tool:   annotations=ToolAnnotations(destructiveHint=True);
   全部 requires_confirmation: confirmed!=True 时仅返回变更预览 (before/after), 不落库。
 - 统一输出 {"ok": bool, "data": ..., "error": ...} UTF-8 JSON; 输出过 redact_obj 脱敏;
@@ -104,8 +105,9 @@ MAX_SQL_LEN = 4000
 server = MCPServer(
     name="apifox-agent-bss",
     instructions=(
-        "YTLC BSS 测试原子工具集。只读 5 + 写 3（写类需 confirmed=true 二次确认，"
-        "未确认仅返回变更预览）。知识检索走 kb/（带来源引用）。所有输出 UTF-8 且已脱敏。"
+        "YTLC BSS 测试原子工具集。只读 6 + 写 3（写类需 confirmed=true 二次确认，"
+        "未确认仅返回变更预览）。知识检索走 kb_search / kb/（带来源引用）。"
+        "所有输出 UTF-8 且已脱敏。"
     ),
     version="2.0.0",
 )
@@ -345,6 +347,101 @@ def openapi_lookup(path: str = "", q: str = "", access_mode: str = "",
     return ok({"total": len(hits), "shown": min(len(hits), limit),
                "operations": hits[:limit],
                "auth_warning": idx["_meta"]["cleaning"]})
+
+
+# ------------------------------------------------------------------ kb_search
+# C1 (LEDGER-C1-KB-SEARCH-TOOL): 第 9 个只读 Tool —— RAG 通道接通。
+# 复用 kb/search.py 原函数（load_corpus/BM25/chunk_matches_filters/ghost_rewrite/
+# tokenize），零平行实现；进程内缓存避免每次调用重建索引。
+_KB_INDEX_CACHE: dict | None = None    # {"docs": [...], "index": BM25, "sig": str}
+
+
+def _kb_index_sig() -> str:
+    """语料指纹: kb/**/*.md + INDEX.md + agent_sop.md 的 (path,mtime,size)。"""
+    import glob as _glob
+    parts = []
+    for p in sorted(_glob.glob(os.path.join(ROOT, "kb", "**", "*.md"),
+                               recursive=True)
+                    + [os.path.join(ROOT, "INDEX.md"),
+                       os.path.join(ROOT, "agent_sop.md")]):
+        try:
+            parts.append(f"{p}:{os.path.getmtime(p):.0f}:{os.path.getsize(p)}")
+        except OSError:
+            continue
+    return "|".join(parts)
+
+
+def _get_kb_index():
+    """(docs, BM25) 带进程内缓存; 语料变更(mtime/size)时自动重建。"""
+    global _KB_INDEX_CACHE
+    from kb.search import BM25, load_corpus
+
+    sig = _kb_index_sig()
+    if _KB_INDEX_CACHE and _KB_INDEX_CACHE.get("sig") == sig:
+        return _KB_INDEX_CACHE["docs"], _KB_INDEX_CACHE["index"]
+    docs = list(load_corpus())
+    index = BM25(docs)
+    _KB_INDEX_CACHE = {"docs": docs, "index": index, "sig": sig}
+    return docs, index
+
+
+def _kb_search_impl(query: str, domain: str = "", schema: str = "",
+                    access_mode: str = "", source_file: str = "",
+                    top: int = 5) -> dict:
+    """检索实现: 与 kb/search.py CLI 同构（评分/过滤/去重/幽灵改写）。"""
+    import hashlib as _hashlib
+    from types import SimpleNamespace as _NS
+
+    from kb.search import chunk_matches_filters, ghost_rewrite, tokenize
+
+    if not (query or "").strip():
+        return err("query 不能为空")
+    flt = _NS(domain=(domain or "").strip(), schema=(schema or "").strip(),
+              access_mode=(access_mode or "").strip(),
+              source_file=(source_file or "").strip())
+    n = max(1, min(int(top or 5), 20))
+    docs, index = _get_kb_index()
+    qtoks = tokenize(ghost_rewrite(query))
+    scored, seen_hash = [], set()
+    for (path, ls), (doc, ch) in index.chunk_by_id.items():
+        if not chunk_matches_filters(doc, flt):
+            continue
+        s = index.score(qtoks, (path, ls))
+        if s <= 0:
+            continue
+        h = _hashlib.md5(
+            re.sub(r"\s+", " ", ch["text"]).encode()).hexdigest()
+        if h in seen_hash:
+            continue   # 同 hash 片段去重（conflict_register C4）
+        seen_hash.add(h)
+        scored.append((s, doc, ch))
+    scored.sort(key=lambda x: -x[0])
+    results = [{
+        "score": round(s, 3),
+        "source": f"{doc['path']}#L{ch['line_start']}-{ch['line_end']}",
+        "doc_id": doc["id"],
+        "meta": {k: v for k, v in doc["meta"].items()
+                 if k in ("domain", "schema", "schemas", "access_mode",
+                          "freshness", "updated")},
+        "snippet": ghost_rewrite(ch["text"]).strip()[:1200],
+    } for s, doc, ch in scored[:n]]
+    return ok({"query": query, "docs": len(docs), "hits": len(results),
+               "results": results,
+               "note": "引用格式 文件#L起-止; 同内容片段已去重; "
+                       "幽灵路径 v27_retest_7193→Test_7193 已按 C2 改写"})
+
+
+@server.tool(
+    name="kb_search",
+    description="检索 kb/ 知识库（schema铁律/接口契约/黄金规则/排障处方），"
+                "返回带 文件#L起-止 来源引用的片段。支持 domain/schema 过滤; "
+                "同内容片段去重; 幽灵路径自动改写。只读。",
+    annotations=ToolAnnotations(readOnlyHint=True),
+)
+@audit_wrap("kb_search")
+def kb_search(query: str, domain: str = "", schema: str = "",
+              top: int = 5) -> dict:
+    return _kb_search_impl(query, domain=domain, schema=schema, top=top)
 
 
 # -------------------------------------------------------------------- crm_auth

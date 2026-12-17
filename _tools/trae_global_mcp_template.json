@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "apifox-agent-bss · Trae 全局 MCP 配置模板（C5.onboarding.v1）",
+    "用法: Trae 设置 → MCP → 添加 → 手动添加 → 粘贴本 JSON（去掉 _comment）→ 确认。",
+    "占位符 <MCP_PROXY_AUTH_TOKEN>: 向管理员索取 Bearer key，绝不写入仓库/项目级 mcp.json。",
+    "老版 Trae 只认 SSE 时: url 换 http://<网关IP>:8081/sse（mcp-proxy 双端点兜底）。",
+    "真服务器部署时: 127.0.0.1 换服务器 IP，网关侧需配 --allowed-host <ip>:8081。",
+    "禁止公网暴露: 本端点仅内网可达，绝不映射公网/Trae 云任务不可用。"
+  ],
+  "mcpServers": {
+    "apifox-agent-bss": {
+      "url": "http://127.0.0.1:8081/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_PROXY_AUTH_TOKEN>",
+        "START_MCP_TIMEOUT_MS": "30000",
+        "RUN_MCP_TIMEOUT_MS": "120000"
+      }
+    }
+  }
+}

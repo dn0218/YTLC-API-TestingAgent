@@ -1,0 +1,65 @@
+{
+  "_idempotency_key": "C4.ops.v1",
+  "_comment": "C4 24/7 运维闭环 · 权威配置（探针/备份/日志/磁盘/告警全参数）。只读探针与备份脚本、schtasks 注册器、日志查询工具、验收脚本均读本文件；修改参数后无需改代码。",
+
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 8081,
+    "healthz_path": "/healthz",
+    "tls": false
+  },
+
+  "probe": {
+    "probe_interval_min": 1,
+    "rescue_sla_sec": 300,
+    "expect_startup_note": "mcp-proxy 启动含 import oracledb/mcp，冷启动实测 6~10s，sla 留足裕量",
+    "rescue_mode": "c4_probe.py --once 即刻 respawn（复用 C2 幂等启动器，不等待连击计数）"
+  },
+
+  "backup": {
+    "daily_time": "03:30",
+    "keep_days": 14,
+    "kb_dir": "kb",
+    "kb_index_extra": ["INDEX.md"],
+    "ledger_path": "mcp_server/audit_logs/stock_ledger.jsonl",
+    "audit_path": "mcp_server/audit_logs/mcp_audit.jsonl",
+    "retention_freeze_snapshot": ["DEPLOY_STATUS_LEDGER.md", "DEPLOY_BASELINE_INVENTORY.md"],
+    "deps_freeze_cmd": "pip freeze",
+    "env_file": ".mcp_proxy.env",
+    "backup_dir": "_backup"
+  },
+
+  "log_rotation": {
+    "_comment": "审计轮转由 mcp_server/audit.py 治理参数管（MCP_AUDIT_*，.mcp_proxy.env 已=200MB/5代）；此处 ops 事件日志轮转",
+    "ops_events_file": "_tools/c4_ops_events.jsonl",
+    "ops_events_max_mb": 20,
+    "ops_events_keep": 5
+  },
+
+  "disk_cap_mb": 512,
+
+  "disk_watch": [
+    "_backup",
+    "_tools/mcp_proxy_server.log",
+    "_tools/mcp_proxy_watchdog.log",
+    "_tools/c4_ops_events.jsonl",
+    "mcp_server/audit_logs"
+  ],
+
+  "alert": {
+    "mode": "cptr_automation",
+    "daily_check_cron": "0 9 * * *",
+    "event_source": "c4_probe.py --check-quiet",
+    "unhealthy_event_type": "gateway_unhealthy",
+    "rescue_event_type": "gateway_rescue"
+  },
+
+  "tasks": {
+    "probe_task_name": "ApifoxMCP_HealthProbe",
+    "probe_schedule": "/SC MINUTE /MO 1",
+    "backup_task_name": "ApifoxMCP_DailyBackup",
+    "backup_schedule": "/SC DAILY /ST 03:30",
+    "tr_probe": "python -X utf8 _tools\\c4_probe.py --once",
+    "tr_backup": "python -X utf8 _tools\\c4_backup.py --run"
+  }
+}

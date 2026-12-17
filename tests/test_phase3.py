@@ -94,6 +94,75 @@ def test_guard_db_host_raises_on_commercial(monkeypatch):
         m._guard_db_host()
 
 
+# ============================================================ C3 env 桥
+def test_kit_db_env_override_bridge(monkeypatch, tmp_path):
+    """ORACLE_* env 逐键覆盖 config 值（C3: 凭据集中在服务器 env）。"""
+    import kit.db as kdb
+
+    for k in ("ORACLE_HOST", "ORACLE_PORT", "ORACLE_SERVICE",
+              "ORACLE_USER", "ORACLE_PASSWORD", "ORACLE_SCHEMA"):
+        monkeypatch.delenv(k, raising=False)
+    # 文件存在: env 只覆盖设置的键, 其余保持文件值
+    monkeypatch.setattr(kdb, "_cfg", None)
+    cfg = kdb._load_config()
+    assert cfg["host"] == "10.26.128.2"          # 文件值 (TRUNK DB, 不误伤)
+    monkeypatch.setattr(kdb, "_cfg", None)
+    monkeypatch.setenv("ORACLE_HOST", "10.26.128.99")
+    monkeypatch.setenv("ORACLE_SCHEMA", "CRM")
+    cfg = kdb._load_config()
+    assert cfg["host"] == "10.26.128.99"          # env 赢
+    assert cfg["schema"] == "CRM"                 # env 赢
+    assert cfg["port"] == 11521                   # 未设 env → 文件值保留
+    assert cfg["user"] == "cc"                    # 未设 env → 文件值保留
+    assert cfg["service_name"] == "cc"            # 未设 env → 文件值保留
+
+
+def test_kit_db_env_only_without_config_file(monkeypatch, tmp_path):
+    """config_ocs.json 缺席 + ORACLE_* env 全量 → env-only 配置成立
+    (C3: 'config_ocs.json 不上服务器'可落地)。"""
+    import kit.db as kdb
+
+    fake = tmp_path / "no_such_config.json"
+    monkeypatch.setattr(kdb, "CONFIG_PATH", str(fake))
+    monkeypatch.setattr(kdb, "_cfg", None)
+    for k in ("ORACLE_HOST", "ORACLE_PORT", "ORACLE_SERVICE",
+              "ORACLE_USER", "ORACLE_PASSWORD", "ORACLE_SCHEMA"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("ORACLE_HOST", "10.26.128.2")
+    monkeypatch.setenv("ORACLE_PORT", "11521")
+    monkeypatch.setenv("ORACLE_SERVICE", "cc")
+    monkeypatch.setenv("ORACLE_USER", "cc")
+    monkeypatch.setenv("ORACLE_PASSWORD", "plain-not-enc")   # 明文也接受(enc:v1: 走 OracleClient 解密)
+    cfg = kdb._load_config()
+    assert cfg == {"host": "10.26.128.2", "port": "11521", "service_name": "cc",
+                   "user": "cc", "password": "plain-not-enc", "schema": "CC"}
+    # 环境最小形态: 只给 host+service (port/其他键沿用上段 env) 也能构造
+    import oracle_conn_kit.oracle_conn as oc
+    monkeypatch.setattr(kdb, "_cfg", None)
+    monkeypatch.setenv("ORACLE_PASSWORD", "plain-not-enc")
+    client = kdb.get_db()  # noqa: F841 — 不连接, 只验证构造不抛
+    # env port 为字符串 "11521" — from_config int() 归一后 dsn 正确
+    assert client._dsn == "10.26.128.2:11521/cc", client._dsn  # lazy, 未连接
+    kdb.close()
+
+
+def test_guard_db_host_env_override_priority(monkeypatch):
+    """env ORACLE_HOST=商用网段 → 启动守卫必须命中（env 优先于文件）。"""
+    import mcp_server.server as m
+    import kit.db as kdb
+
+    monkeypatch.setattr(kdb, "_cfg", None)
+    monkeypatch.setattr(kdb, "CONFIG_PATH",
+                        str(Path(kdb.ROOT_DIR) / "no_such_file.json"))
+    for k in ("ORACLE_HOST", "ORACLE_PORT", "ORACLE_SERVICE",
+              "ORACLE_USER", "ORACLE_PASSWORD", "ORACLE_SCHEMA"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("ORACLE_HOST", "10.25.1.1")
+    monkeypatch.setattr(m, "_DB_HOST_CHECKED", False)
+    with pytest.raises(ValueError):
+        m._guard_db_host()
+
+
 # ============================================================ #2 写分级
 def test_baseline_restore_never_autoconfirms(mcp):
     """baseline_restore 不在低风险表 → env 开启也不得免确认。"""

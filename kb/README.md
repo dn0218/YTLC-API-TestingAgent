@@ -20,5 +20,6 @@
 
 ## 与 MCP 的关系
 
-`mcp_server/` 的 `openapi_lookup`、`db_schema_discover` 直接读取本目录；`kb_search` 检索
-统一经 `kb/search.py`（带来源引用、片段去重、幽灵路径改写）。
+`mcp_server/` 的 `openapi_lookup`、`db_schema_discover` 直接读取本目录；`kb_search`（第 9 个
+只读 Tool，C1）检索统一经 `kb/search.py`（带来源引用、片段去重、幽灵路径改写；进程内
+`_KB_INDEX_CACHE` 缓存，语料 mtime/size 变更自动失效重建）。

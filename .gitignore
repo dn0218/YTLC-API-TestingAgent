@@ -21,6 +21,9 @@ _tools/*_walkthrough.txt
 _tools/mcpo_server.log
 _tools/mcpo_restart.log
 _tools/mcpo_start_out.log
+_tools/mcp_proxy_server.log
+_tools/mcp_proxy_watchdog.log
+_tools/mcp_proxy_runtime.marker.json
 _tools/*.out
 _tools/_report*.txt
 _tools/_openapi*.txt
@@ -29,6 +32,49 @@ _tools/_tcE_dump.txt
 _tools/scan*.py
 _tools/patch*.py
 _tools/scan2.py
+
+# ===== C3 runtime debris (idempotency evidence, never leaves the machine) =====
+_tools/c3_gateway_restart.log
+_tools/c3_centralize_result.json
+_tools/c3_firewall_status.json
+_tools/_c3_*.py
+_tools/_c3_*.txt
+
+# ===== C4 ops runtime debris (never leaves the machine) =====
+_backup/
+_tools/c4_ops_events.jsonl*
+_tools/c4_task_probe.log
+_tools/c4_task_backup.log
+_tools/c4_selfheal_result.json
+_tools/_c4_*.py
+
+# ===== C5 onboarding (token registry never leaves the machine) =====
+_tools/c5_token_registry.json
+
+# ===== push-hygiene: real SSH credential writer scripts (b64 inline creds) ===
+_tools/add_ssh2_credential.py
+_tools/r4_add_ssh3_credential.py
+_tools/r5_add_ssh4_credential.py
+
+# ===== push-hygiene: live-tail capture debris (real prod log excerpts) =====
+_tools/*_live_tail.txt
+_tools/*_live_tail.marker.json
+_tools/*_live_tail.stop
+
+# ===== push-hygiene: single-round forensics scripts & result dumps ========
+# (R4/R5/R6/qms-matrix/ss* series: one-shot recon, evidence preserved in
+#  Test_7036/*.md reports; scripts never leave the machine)
+_tools/r4_*.py
+_tools/r5_*.py
+_tools/r6*.py
+_tools/qms_*.py
+_tools/ss*.json
+_tools/r[3456]_*.json
+_tools/r[34]_*.txt
+_tools/r5_live_tail.py
+
+# ===== Test_7036 binary archives (docx stay local; md reports DO ship) =====
+Test_7036/*.docx
 
 # ===== Phase 2 — archives (process debris; see _archive_phase1/MANIFEST.md) ===
 _archive_phase1/
